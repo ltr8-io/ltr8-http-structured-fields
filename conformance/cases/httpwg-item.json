@@ -1,0 +1,7 @@
+{"family": "httpwg-item", "about": "The HTTP working group's tests of item.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-item.1.empty-item", "format": "item", "input": "", "refused": {"reason": "BARE_ITEM", "index": 0}},
+{"id": "httpwg-item.2.leading-space", "format": "item", "input": " \t 1", "refused": {"reason": "BARE_ITEM", "index": 1}},
+{"id": "httpwg-item.3.trailing-space", "format": "item", "input": "1 \t ", "refused": {"reason": "TRAILING_TEXT", "index": 2}},
+{"id": "httpwg-item.4.leading-and-trailing-space", "format": "item", "input": "  1  ", "accepted": {"bare_item": {"integer": "1"}, "parameters": []}, "written": "1"},
+{"id": "httpwg-item.5.leading-and-trailing-whitespace", "format": "item", "input": "     1  ", "accepted": {"bare_item": {"integer": "1"}, "parameters": []}, "written": "1"}
+]}

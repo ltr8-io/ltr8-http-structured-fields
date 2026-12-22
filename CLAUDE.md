@@ -17,11 +17,12 @@ here.
 
 ## Where things stand
 
-The hub is made, and nothing else. No port exists, no case is written, and nothing is released. The
-open decisions are this hub's first issue: the languages and their order, where the Java comes
-from, the dependencies, the default maximum length, the refusals, the types each port answers with,
-the suite, the first version and the port repositories. Each is the owner's to rule. Until it is
-ruled, what is written of it here and in `docs/` is a proposal and says so.
+The hub is made, and its first corpus is proposed in `conformance/cases/`, with the HTTP working
+group's tests carried in `conformance/structured-field-tests/`. No port exists, and nothing is
+released. The open decisions are this hub's first issue: the languages and their order, where the
+Java comes from, the dependencies, the default maximum length, the refusals, the types each port
+answers with, the suite, the first version and the port repositories. Each is the owner's to rule.
+Until it is ruled, what is written of it here and in `docs/` is a proposal and says so.
 
 ## The project
 
@@ -44,8 +45,9 @@ ruled, what is written of it here and in `docs/` is a proposal and says so.
   "\"ltr8-datetime: a digit bound for the Date.\" agree.. don't put a dependency on ltr8-number
   though." So ltr8-datetime bounds a count's digits itself, and does not depend on ltr8-number.
   This library imports the Date's bound from ltr8-datetime, as it imports the Integer's and the
-  Decimal's from ltr8-number (ltr8-io/ltr8-number#72), and keeps no count of digits of its own once
-  those are released.
+  Decimal's from ltr8-number (ltr8-io/ltr8-number#72). Once those are released, every bound on
+  digits is the imported readers': the library finds a run and cuts what it hands, the Date's sign
+  and at most sixteen digits, and decides no answer by a count of its own.
 - **This hub, and its suite.** The owner, 2026-12-22: "create a hub project for
   ltr8-http-structured-fields  and have it start on the corpus."
 
@@ -266,7 +268,13 @@ LTR8_HUBS=.. python3 ../../ltr8-io-standards/conformance/tools/sync.py \
     --check ltr8-http-structured-fields
 ```
 
-The suite's commands join these when it is written.
+The suite's commands, from `conformance/tools/`:
+
+```bash
+python3 write_cases.py --check   # the suite is as the writer writes it, with no stray file
+python3 check.py                 # the contract, the shapes, the tables, the digests and the choices
+ruff check --config ruff.toml . && ruff format --config ruff.toml --check .
+```
 
 ## Working here
 

@@ -1,0 +1,16 @@
+{"family": "httpwg-string", "about": "The HTTP working group's tests of string.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-string.1.basic-string", "format": "item", "input": "\"foo bar\"", "accepted": {"bare_item": {"string": "foo bar"}, "parameters": []}, "written": "\"foo bar\""},
+{"id": "httpwg-string.2.empty-string", "format": "item", "input": "\"\"", "accepted": {"bare_item": {"string": ""}, "parameters": []}, "written": "\"\""},
+{"id": "httpwg-string.3.long-string", "format": "item", "input": "\"foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo \"", "accepted": {"bare_item": {"string": "foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo "}, "parameters": []}, "written": "\"foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo foo \""},
+{"id": "httpwg-string.4.whitespace-string", "format": "item", "input": "\"   \"", "accepted": {"bare_item": {"string": "   "}, "parameters": []}, "written": "\"   \""},
+{"id": "httpwg-string.5.non-ascii-string", "format": "item", "input": "\"f\u00fc\u00fc\"", "refused": {"reason": "NOT_ASCII", "index": 2}},
+{"id": "httpwg-string.6.tab-in-string", "format": "item", "input": "\"\t\"", "refused": {"reason": "STRING_CHARACTER", "index": 1}},
+{"id": "httpwg-string.7.newline-in-string", "format": "item", "input": "\" \n \"", "refused": {"reason": "STRING_CHARACTER", "index": 2}},
+{"id": "httpwg-string.8.single-quoted-string", "format": "item", "input": "'foo'", "refused": {"reason": "BARE_ITEM", "index": 0}},
+{"id": "httpwg-string.9.unbalanced-string", "format": "item", "input": "\"foo", "refused": {"reason": "STRING_UNCLOSED", "index": 4}},
+{"id": "httpwg-string.10.string-quoting", "format": "item", "input": "\"foo \\\"bar\\\" \\\\ baz\"", "accepted": {"bare_item": {"string": "foo \"bar\" \\ baz"}, "parameters": []}, "written": "\"foo \\\"bar\\\" \\\\ baz\""},
+{"id": "httpwg-string.11.bad-string-quoting", "format": "item", "input": "\"foo \\,\"", "refused": {"reason": "STRING_ESCAPE", "index": 6}},
+{"id": "httpwg-string.12.ending-string-quote", "format": "item", "input": "\"foo \\\"", "refused": {"reason": "STRING_UNCLOSED", "index": 7}},
+{"id": "httpwg-string.13.abruptly-ending-string-quote", "format": "item", "input": "\"foo \\", "refused": {"reason": "STRING_ESCAPE", "index": 6}},
+{"id": "httpwg-string.14.two-lines-string", "format": "item", "input": "\"foo, bar\"", "accepted": {"bare_item": {"string": "foo, bar"}, "parameters": []}, "written": "\"foo, bar\""}
+]}

@@ -1,0 +1,8 @@
+{"family": "httpwg-token", "about": "The HTTP working group's tests of token.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-token.1.basic-token-item", "format": "item", "input": "a_b-c.d3:f%00/*", "accepted": {"bare_item": {"token": "a_b-c.d3:f%00/*"}, "parameters": []}, "written": "a_b-c.d3:f%00/*"},
+{"id": "httpwg-token.2.token-with-capitals-item", "format": "item", "input": "fooBar", "accepted": {"bare_item": {"token": "fooBar"}, "parameters": []}, "written": "fooBar"},
+{"id": "httpwg-token.3.token-starting-with-capitals-item", "format": "item", "input": "FooBar", "accepted": {"bare_item": {"token": "FooBar"}, "parameters": []}, "written": "FooBar"},
+{"id": "httpwg-token.4.basic-token-list", "format": "list", "input": "a_b-c3/*", "accepted": [{"bare_item": {"token": "a_b-c3/*"}, "parameters": []}], "written": "a_b-c3/*"},
+{"id": "httpwg-token.5.token-with-capitals-list", "format": "list", "input": "fooBar", "accepted": [{"bare_item": {"token": "fooBar"}, "parameters": []}], "written": "fooBar"},
+{"id": "httpwg-token.6.token-starting-with-capitals-list", "format": "list", "input": "FooBar", "accepted": [{"bare_item": {"token": "FooBar"}, "parameters": []}], "written": "FooBar"}
+]}

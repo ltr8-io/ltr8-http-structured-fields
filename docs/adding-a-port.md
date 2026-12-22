@@ -8,8 +8,9 @@ each port's repository.
 A new port is written from this repository: the contract, `conformance/cases/README.md`, the cases
 beside it, [`surface.md`](surface.md) and [`differences.md`](differences.md). No port is the
 reference, and no answer is taken from another port's code. A question that these do not answer is
-an issue here, and is answered here for every port. The suite is not written yet, and a port's
-first work waits for it.
+an issue here, and is answered here for every port. The suite's first corpus is proposed and
+awaits the owner: a port's reader is written to it, and its answers move where a ruling moves
+them.
 
 ## Before any code
 

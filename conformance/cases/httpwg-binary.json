@@ -1,0 +1,19 @@
+{"family": "httpwg-binary", "about": "The HTTP working group's tests of binary.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-binary.1.basic-binary", "format": "item", "input": ":aGVsbG8=:", "accepted": {"bare_item": {"byte_sequence": "68656c6c6f"}, "parameters": []}, "written": ":aGVsbG8=:"},
+{"id": "httpwg-binary.2.empty-binary", "format": "item", "input": "::", "accepted": {"bare_item": {"byte_sequence": ""}, "parameters": []}, "written": "::"},
+{"id": "httpwg-binary.3.padding-at-beginning", "format": "item", "input": ":=aGVsbG8=:", "refused": {"reason": "BYTE_SEQUENCE_PADDING", "index": 1}},
+{"id": "httpwg-binary.4.padding-in-middle", "format": "item", "input": ":a=GVsbG8=:", "refused": {"reason": "BYTE_SEQUENCE_PADDING", "index": 2}},
+{"id": "httpwg-binary.5.unpadded", "format": "item", "input": ":aGVsbG8:", "accepted": {"bare_item": {"byte_sequence": "68656c6c6f"}, "parameters": []}, "written": ":aGVsbG8=:"},
+{"id": "httpwg-binary.6.partially-padded", "format": "item", "input": ":uuueGVsbG8=:", "accepted": {"bare_item": {"byte_sequence": "baeb9e195b1b1b"}, "parameters": []}, "written": ":uuueGVsbGw==:"},
+{"id": "httpwg-binary.7.extra-padding", "format": "item", "input": ":aGVsbG8==:", "refused": {"reason": "BYTE_SEQUENCE_PADDING", "index": 9}},
+{"id": "httpwg-binary.8.bad-padding-dot", "format": "item", "input": ":aGVsbG8.:", "refused": {"reason": "BYTE_SEQUENCE_CHARACTER", "index": 8}},
+{"id": "httpwg-binary.9.bad-end-delimiter", "format": "item", "input": ":aGVsbG8=", "refused": {"reason": "BYTE_SEQUENCE_UNCLOSED", "index": 9}},
+{"id": "httpwg-binary.10.extra-whitespace", "format": "item", "input": ":aGVsb G8=:", "refused": {"reason": "BYTE_SEQUENCE_CHARACTER", "index": 6}},
+{"id": "httpwg-binary.11.all-whitespace", "format": "item", "input": ":    :", "refused": {"reason": "BYTE_SEQUENCE_CHARACTER", "index": 1}},
+{"id": "httpwg-binary.12.extra-chars", "format": "item", "input": ":aGVsbG!8=:", "refused": {"reason": "BYTE_SEQUENCE_CHARACTER", "index": 7}},
+{"id": "httpwg-binary.13.suffix-chars", "format": "item", "input": ":aGVsbG8=!:", "refused": {"reason": "BYTE_SEQUENCE_CHARACTER", "index": 9}},
+{"id": "httpwg-binary.14.non-zero-pad-bits", "format": "item", "input": ":iZ==:", "accepted": {"bare_item": {"byte_sequence": "89"}, "parameters": []}, "written": ":iQ==:"},
+{"id": "httpwg-binary.15.non-ascii-binary", "format": "item", "input": ":/+Ah:", "accepted": {"bare_item": {"byte_sequence": "ffe021"}, "parameters": []}, "written": ":/+Ah:"},
+{"id": "httpwg-binary.16.base64url-binary", "format": "item", "input": ":_-Ah:", "refused": {"reason": "BYTE_SEQUENCE_CHARACTER", "index": 1}},
+{"id": "httpwg-binary.17.binary-prefix-only", "format": "item", "input": ":", "refused": {"reason": "BYTE_SEQUENCE_UNCLOSED", "index": 1}}
+]}

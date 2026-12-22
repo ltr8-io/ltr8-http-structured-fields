@@ -10,11 +10,10 @@ description:
 
 # Hold the ports to each other
 
-`conformance/README.md` says what the suite is held to. It is not written yet: until it is, the
-first work under this skill is the issue that writes it, and a port's behaviour is checked by its
-own tests alone, which is said in any report. Once the stated cases are written, each port's own
-test, its reader, asks them at the commit of this hub the port pins, and a report says which commit
-each port pinned.
+`conformance/README.md` says what the suite is held to. Its first corpus is proposed and awaits
+the owner. Each port's own test, its reader, asks the stated cases at the commit of this hub the
+port pins, and a report says which commit each port pinned, and that the answers are proposed
+until the owner rules them.
 
 ## 1. Run it
 

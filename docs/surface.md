@@ -59,10 +59,10 @@ of it is released.
 | An Integer's and a Decimal's grammar: leading zeros read, no exponent | ltr8-number | `allow_leading_zeros` and `refuse_exponent`, switches of its grammar | ltr8-io/ltr8-number#71 | the hub's cases merged; the ports being written |
 | The bounds on their digits: 15, or 12 and 3 | ltr8-number | `max_integer_digits`, `max_decimal_integer_digits` and `max_fraction_digits`, bounds of its grammar, refused as syntax, `CHARACTER` at the first character past a bound, and in `scan` too | ltr8-io/ltr8-number#72 | ruled on that issue; not yet written |
 | An Integer's and a Decimal's value | ltr8-number | nothing: its read of an `int64` and of a decimal, as they are | ltr8-io/ltr8-number#72, point 6 | ruled on that issue |
-| A Decimal's text, rounded to three places | ltr8-number | a writer of an exact decimal to a number of places, `half_even` among its roundings, refusing past `max_integer_digits` as a constraint | ltr8-io/ltr8-number#72, points 7 to 10 | ruled on that issue; not yet written |
+| A Decimal's text, rounded to three places | ltr8-number | a writer of an exact decimal to a number of places, its option `rounding` set to `half_even`, refusing past `max_integer_digits` as a constraint | ltr8-io/ltr8-number#72, points 7 to 10 | ruled on that issue; not yet written |
 | A Date's count of seconds | ltr8-datetime | a reader of seconds from the epoch, which answers the text, the count as the host's integer, and the host's own type for an instant | ltr8-io/ltr8-datetime#58 | the hub's cases merged; the Java being written |
 | The bound on a Date's digits | ltr8-datetime | a bound on the count's digits as written, an option unset unless given | ltr8-io/ltr8-datetime#58 | ruled on that issue; its name, its range and its refusal not ruled |
-| A Byte Sequence's base64, read | ltr8-bytes | `allow_missing_padding`, off unless set; and in the Java, a reason and an index for every refusal | ltr8-io/ltr8-bytes#55 and #54 | the hub's cases merged; the Java's merged on its `main` |
+| A Byte Sequence's base64, read | ltr8-bytes | `allow_missing_padding`, off unless set; and in the Java, a reason and an index for every refusal | ltr8-io/ltr8-bytes#55 and #54 | the hub's cases merged; the Java's merged on its `main`; #55 open, its option and each of its points proposed and awaiting the owner |
 
 Of the Date's bound, the owner, 2026-12-22: "\"ltr8-datetime: a digit bound for the Date.\" agree..
 don't put a dependency on ltr8-number though." The inner quotation is the heading of the point put
@@ -104,7 +104,9 @@ Proposed, and awaiting the owner: what RFC 9651 alone defines.
   reads the text again.
 - The Integer's range on a write (section 4.1.4), and a value's other checks before it is written.
 
-Once the imports are released, the library keeps no count of digits of its own.
+Once the imports are released, every bound on digits is an imported reader's. The library finds
+a run and cuts what it hands, as The imports of the cases README states, and decides no answer by
+a count of its own.
 
 ## The names
 
@@ -125,9 +127,73 @@ the names below.
 | The Python import | `ltr8.http_structured_fields` | proposed: the name after `ltr8-` with its hyphens as underscores, as `ltr8.unicode_units` |
 | The Go package | `structured` | proposed: one word, as `units` and `identifier` are of their modules |
 
+## What the first corpus proposes
+
+Proposed, and awaiting the owner: the first corpus (`conformance/cases/README.md`) states these as
+cases, so that a ruling the other way names the cases it changes. Its section The choices lists
+each reading that RFC 9651, the family's rules and the rulings leave open, with the cases on it.
+
+- **Three formats**, `list`, `dictionary` and `item`, each read from a text, or from octets as a
+  capability, and each written. The caller joins a field's lines with `, ` before the read.
+- **The values**: a bare item as a one-key object of its type, an Integer and a Date as their
+  decimal digits in a string, a Decimal as its digits in the shortest form, a Byte Sequence as
+  base16; an ordered map as an array of key and value, a key given again keeping its first place.
+- **Twenty-seven reasons of a read**, each naming the type whose step refused, with an index by
+  the family's rule; and seven of the writer, with none. A character beyond ASCII is refused first,
+  at its index, as section 4.2's first step.
+- **The imports' maps**: ltr8-number's `CHARACTER` and `END`, ltr8-datetime's `DIGIT` and
+  ltr8-bytes' `LENGTH`, `PADDING` and `TRAILING`, each onto this library's reason and index.
+- **Every setting of each import, the range handed and its length**
+  (`conformance/cases/README.md`, The imports). ltr8-number's `scan`, under `allow_leading_zeros`,
+  `refuse_exponent` and the bounds 15, 12 and 3, is handed the text from the number's start to the
+  text's end, and holds no length. ltr8-datetime's `epoch-seconds`, under `allow_leading_zeros`,
+  `max_digits` 15, `min` -999999999999999 and `max` 999999999999999, is handed the sign and no more
+  than sixteen digits, with `max_length` 17, so that its own length never refuses what this library
+  refuses at the sixteenth digit. ltr8-bytes' `base64`, under `allow_missing_padding`, is handed the
+  content between the colons, whose octets never reach its 16 MiB. ltr8-io/ltr8-bytes#55 is open,
+  and three rows of The choices rest on its points: `missing-padding-read` on point 1,
+  `pad-bits-read` and `extra-padding-refused` on point 2, and `length-at-content-start` on point 3.
+- **Two options**, `max_length`, 32,768 code points by default and 262,144 at most, and
+  `min_length`, each a constraint on the text judged first. No limit. A 0 is a figure set, as
+  ltr8-datetime has it, and a port that cannot hold -1 passes the two cases that state it.
+
+**The default length: the facts, not decided.** RFC 9651 section 3.2: "Parsers MUST support
+Dictionaries containing at least 1024 key/value pairs and keys with at least 64 characters."
+Appendix B: "Implementations are allowed to limit the size of different structures, subject to
+the minimums defined for each type." No least size of a whole field is set. Read together, the
+least such Dictionary is 66,559 characters with `,` between members, 67,582 as written with `, `,
+and 69,630 as `key=1`: the proposed default of 32,768 refuses all three, and the ceiling of 262,144
+reads them. Read apart, every least size fits under 32,768, the longest a Byte Sequence at 21,850
+characters. Neither reading is chosen beyond the proposal that stands: the owner decides.
+
+The draft in Java (ltr8-io/ltr8-http-java#28) has the same 27 reasons of a read, and parts from
+the corpus in these places:
+
+- It points an unclosed String, Byte Sequence, Display String or Inner List at its opening, and a
+  trailing comma at the comma. The corpus points each at the end of the text, where the family's
+  rule puts a refusal where more was wanted.
+- It points `BYTE_SEQUENCE_LENGTH` at the last character before any padding, and the corpus at the
+  content's first character (a choice). It refuses `:TWFuT=:` for `BYTE_SEQUENCE_LENGTH`, and the
+  corpus, reading as ltr8-bytes reads, for `BYTE_SEQUENCE_PADDING` at the `=`.
+- It points `BYTE_SEQUENCE_PADDING` at the first `=`, and the corpus at the character ltr8-bytes
+  refuses: the working group's `extra padding`, `:aGVsbG8==:`, at 9 and not 8.
+- It points `STRING_ESCAPE` at the `\` and `DISPLAY_STRING_ESCAPE` at the `%`, and the corpus at
+  the first character after it that is not admitted, or the end (a choice).
+- It reads a Date's Decimal before refusing it, so that `@1.1234` is `DECIMAL_FRACTION_DIGITS`,
+  where the corpus refuses the point as `DATE_DECIMAL` (a choice).
+- Its writer's reason for a lone surrogate is `DISPLAY_STRING_SURROGATE`, where the corpus
+  proposes `DISPLAY_STRING_SCALAR`.
+
 ## The questions
 
-None is fixed. Each joins this table with its name in each port when the suite states it.
+None is fixed. Each joins this table with its name in each port when the first port names it. The
+corpus asks these:
 
 | Question | Java | TypeScript | Python | Go | Rust |
 | -------- | ---- | ---------- | ------ | -- | ---- |
+| Read a List from a text | | | | | |
+| Read a Dictionary from a text | | | | | |
+| Read an Item from a text | | | | | |
+| Read any of them from octets, a capability | | | | | |
+| Make a parser with `max_length` and `min_length` | | | | | |
+| Write a List, a Dictionary or an Item | | | | | |
