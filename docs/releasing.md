@@ -4,8 +4,8 @@ A release is of a port's version, to its language's registry, by the steps in th
 `CLAUDE.md`. A minor or major version is released in every port; a patch in one. What is common is
 here.
 
-No port exists and no version is set. The first version is the owner's to name, when the ports are
-ready.
+No port is implemented and no version is set. The first version is the owner's to name, when the
+ports are ready.
 
 ## The project version
 
@@ -60,6 +60,7 @@ row joins this table when its repository is made.
 
 | Port | Registry | Its steps |
 | ---- | -------- | --------- |
+| Java | Maven Central | `ltr8-http-structured-fields-java/CLAUDE.md`, Releasing |
 
 ## After
 

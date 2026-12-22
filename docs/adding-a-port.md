@@ -2,8 +2,9 @@
 
 A port is the library in another language: the same questions, answered in that language's idiom.
 
-No port exists. Which languages the project has, and in what order, await the owner, and so does
-each port's repository.
+The Java port's repository exists, made on the owner's word, with its build and no
+implementation. Which other languages the project has, and in what order, await the owner, and so
+does each other port's repository.
 
 A new port is written from this repository: the contract, `conformance/cases/README.md`, the cases
 beside it, [`surface.md`](surface.md) and [`differences.md`](differences.md). No port is the

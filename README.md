@@ -16,9 +16,10 @@ This repository is the project's hub, and holds what the ports share and none of
 issues, the conformance suite and the versions, for every language. The documentation of the ltr8
 libraries is published at https://ltr8.io.
 
-The project is new. It has this hub, and no port and no release. Which languages it has, in what
-order, and its first version await the owner, and so does each port's repository. The open
-decisions are an issue here. The conformance suite's first corpus is proposed: its README says
+The project is new. It has this hub and the repository of its Java port, which holds the build
+and no implementation, and nothing is released. Which other languages it has, in what order, and
+its first version await the owner, and so does each other port's repository. The open decisions
+are an issue here. The conformance suite's first corpus is proposed: its README says
 what it is held to.
 
 The library is to import what other ltr8 libraries read, and not read it again: a number from
@@ -29,11 +30,12 @@ and what proposed.
 
 ## The ports
 
-No port exists. A port joins this table when its repository is made, on the owner's word, and the
-table names what each has released.
+A port joins this table when its repository is made, on the owner's word, and the table names
+what each has released. The Java port holds no implementation yet.
 
 | Port | Repository | Package | Released | Minimum runtime |
 | ---- | ---------- | ------- | -------- | --------------- |
+| Java | [ltr8-http-structured-fields-java](https://github.com/ltr8-io/ltr8-http-structured-fields-java) | `io.ltr8:ltr8-http-structured-fields`, to be on Maven Central | nothing | Java 21 |
 
 ## Versions
 
