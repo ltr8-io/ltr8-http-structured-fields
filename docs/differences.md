@@ -4,7 +4,7 @@ A difference between two ports is a defect in one of them unless it is listed he
 what differs, why, and whether it changes an answer: one that does has a rule in the conformance
 suite, named in the entry, so that the suite expects it and nothing else.
 
-No difference is listed. No port exists.
+No difference is listed. No port is implemented: the Java port's repository holds no code yet.
 
 ## Capability declarations
 

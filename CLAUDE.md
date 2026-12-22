@@ -18,11 +18,12 @@ here.
 ## Where things stand
 
 The hub is made, and its first corpus is proposed in `conformance/cases/`, with the HTTP working
-group's tests carried in `conformance/structured-field-tests/`. No port exists, and nothing is
-released. The open decisions are this hub's first issue: the languages and their order, where the
-Java comes from, the dependencies, the default maximum length, the refusals, the types each port
-answers with, the suite, the first version and the port repositories. Each is the owner's to rule.
-Until it is ruled, what is written of it here and in `docs/` is a proposal and says so.
+group's tests carried in `conformance/structured-field-tests/`. The Java port's repository
+exists, with its build and no implementation, and nothing is released. The open decisions are this
+hub's first issue: the languages and their order, where the Java comes from, the dependencies, the
+default maximum length, the refusals, the types each port answers with, the suite, the first
+version and the port repositories. Each is the owner's to rule. Until it is ruled, what is written
+of it here and in `docs/` is a proposal and says so.
 
 ## The project
 
@@ -50,18 +51,24 @@ Until it is ruled, what is written of it here and in `docs/` is a proposal and s
   and at most sixteen digits, and decides no answer by a count of its own.
 - **This hub, and its suite.** The owner, 2026-12-22: "create a hub project for
   ltr8-http-structured-fields  and have it start on the corpus."
+- **The Java port's repository.** The owner, 2026-12-22: "create the
+  ltr8-io/ltr8-http-structured-fields-java. repo." So a Java port's repository exists. The words
+  decide nothing else: not the other languages, nor any other point of the first issue.
 
 Nothing else is decided. A quotation above is the owner's; what is drawn from it is this hub's
 reading, and claims no more than the words.
 
 ## The ports
 
-None exists. Each port repository waits for the owner's word, and so do the languages and their
+Each is its own repository, with its own `CLAUDE.md`, build, history and release steps. Its
+issues are here. The Java port's holds its build, its CI and its rules, and no implementation.
+Each other port's repository waits for the owner's word, and so do the other languages and their
 order. A port's repository is `ltr8-io/ltr8-http-structured-fields-<language>`, and its row joins
 this table when it is made.
 
 | Port | Directory | Repository | Package |
 | ---- | --------- | ---------- | ------- |
+| Java | `../../java/ltr8-http-structured-fields-java` | `ltr8-io/ltr8-http-structured-fields-java` | `io.ltr8:ltr8-http-structured-fields`, Maven Central; nothing published |
 
 ## On this machine
 

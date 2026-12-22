@@ -4,11 +4,11 @@ A port is the same questions in its language's idiom. This is the map: a questio
 port, under the name its row gives. A name a port adds or changes is added or changed here in the
 same change.
 
-No question is fixed yet, and no port exists. This page says what RFC 9651 reads and writes, what
-the library imports from the other ltr8 libraries and what it keeps, and the names that follow from
-the project's. Each line says whether it is decided, and by whom, or proposed. A proposal awaits
-the owner; the open decisions are the project's first issue. Before a port's first version its
-names are free; after it, a rename is a major version.
+No question is fixed yet, and no port is implemented. This page says what RFC 9651 reads and
+writes, what the library imports from the other ltr8 libraries and what it keeps, and the names
+that follow from the project's. Each line says whether it is decided, and by whom, or proposed. A
+proposal awaits the owner; the open decisions are the project's first issue. Before a port's first
+version its names are free; after it, a rename is a major version.
 
 ## What RFC 9651 reads and writes
 
@@ -118,6 +118,7 @@ the names below.
 | ---- | ---- | ----- |
 | The hub | `ltr8-io/ltr8-http-structured-fields` | made |
 | A port's repository | `ltr8-io/ltr8-http-structured-fields-<language>` | the family's pattern; each made on the owner's word |
+| The Java port's repository | `ltr8-io/ltr8-http-structured-fields-java` | made, on the owner's word, with no implementation |
 | Maven Central | `io.ltr8:ltr8-http-structured-fields` | the family's pattern |
 | npm | `@ltr8/http-structured-fields` | the family's pattern |
 | PyPI and crates.io | `ltr8-http-structured-fields` | the family's pattern |
