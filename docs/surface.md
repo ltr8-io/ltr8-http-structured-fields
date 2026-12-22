@@ -4,9 +4,11 @@ A port is the same questions in its language's idiom. This is the map: a questio
 port, under the name its row gives. A name a port adds or changes is added or changed here in the
 same change.
 
-No question is fixed yet, and no port is implemented. This page says what RFC 9651 reads and
-writes, what the library imports from the other ltr8 libraries and what it keeps, and the names
-that follow from the project's. Each line says whether it is decided, and by whom, or proposed. A
+No question is fixed yet. The Java is implemented, on its `main`, not released, and its names
+stand below as the Java's: where the point of the first issue a name falls under is not ruled, the
+name is the writer's choice and awaits the owner. This page says what RFC 9651 reads and writes,
+what the library imports from the other ltr8 libraries and what it keeps, and the names that follow
+from the project's. Each line says whether it is decided, and by whom, or proposed. A
 proposal awaits the owner; the open decisions are the project's first issue. Before a port's first
 version its names are free; after it, a rename is a major version.
 
@@ -56,13 +58,13 @@ of it is released.
 
 | Part | From | What that library adds | Its issue | State there |
 | ---- | ---- | ---------------------- | --------- | ----------- |
-| An Integer's and a Decimal's grammar: leading zeros read, no exponent | ltr8-number | `allow_leading_zeros` and `refuse_exponent`, switches of its grammar | ltr8-io/ltr8-number#71 | the hub's cases merged; the ports being written |
-| The bounds on their digits: 15, or 12 and 3 | ltr8-number | `max_integer_digits`, `max_decimal_integer_digits` and `max_fraction_digits`, bounds of its grammar, refused as syntax, `CHARACTER` at the first character past a bound, and in `scan` too | ltr8-io/ltr8-number#72 | ruled on that issue; not yet written |
+| An Integer's and a Decimal's grammar: leading zeros read, no exponent | ltr8-number | `allow_leading_zeros` and `refuse_exponent`, switches of its grammar | ltr8-io/ltr8-number#71 | the hub's cases merged; the Java's on its `main`, not released, at `23a81ee` |
+| The bounds on their digits: 15, or 12 and 3 | ltr8-number | `max_integer_digits`, `max_decimal_integer_digits` and `max_fraction_digits`, bounds of its grammar, refused as syntax, `CHARACTER` at the first character past a bound, and in `scan` too | ltr8-io/ltr8-number#72 | ruled on that issue; the Java's on its `main`, not released, at `23a81ee` |
 | An Integer's and a Decimal's value | ltr8-number | nothing: its read of an `int64` and of a decimal, as they are | ltr8-io/ltr8-number#72, point 6 | ruled on that issue |
-| A Decimal's text, rounded to three places | ltr8-number | a writer of an exact decimal to a number of places, its option `rounding` set to `half_even`, refusing past `max_integer_digits` as a constraint | ltr8-io/ltr8-number#72, points 7 to 10 | ruled on that issue; not yet written |
-| A Date's count of seconds | ltr8-datetime | a reader of seconds from the epoch, which answers the text, the count as the host's integer, and the host's own type for an instant | ltr8-io/ltr8-datetime#58 | the hub's cases merged; the Java being written |
-| The bound on a Date's digits | ltr8-datetime | a bound on the count's digits as written, an option unset unless given | ltr8-io/ltr8-datetime#58 | ruled on that issue; its name, its range and its refusal not ruled |
-| A Byte Sequence's base64, read | ltr8-bytes | `allow_missing_padding`, off unless set; and in the Java, a reason and an index for every refusal | ltr8-io/ltr8-bytes#55 and #54 | the hub's cases merged; the Java's merged on its `main`; #55 open, its option and each of its points proposed and awaiting the owner |
+| A Decimal's text, rounded to three places | ltr8-number | a writer of an exact decimal to a number of places, its option `rounding` set to `half_even`, refusing past `max_integer_digits` as a constraint | ltr8-io/ltr8-number#72, points 7 to 10 | ruled on that issue; the Java's on its `main`, not released, at `23a81ee` |
+| A Date's count of seconds | ltr8-datetime | a reader of seconds from the epoch, which answers the text, the count as the host's integer, and the host's own type for an instant | ltr8-io/ltr8-datetime#58 | the hub's cases merged; the Java's on its `main`, not released, at `6ad9fb7` |
+| The bound on a Date's digits | ltr8-datetime | a bound on the count's digits as written, an option unset unless given | ltr8-io/ltr8-datetime#58 | ruled on that issue; its name, its range and its refusal not ruled; the Java's `maxDigits` on its `main`, not released, at `6ad9fb7` |
+| A Byte Sequence's base64, read | ltr8-bytes | `allow_missing_padding`, off unless set; and in the Java, a reason and an index for every refusal | ltr8-io/ltr8-bytes#55 and #54 | the hub's cases merged; the Java's merged on its `main`, not released, at `45dba27`; #55 open, its option and each of its points proposed and awaiting the owner |
 
 Of the Date's bound, the owner, 2026-12-22: "\"ltr8-datetime: a digit bound for the Date.\" agree..
 don't put a dependency on ltr8-number though." The inner quotation is the heading of the point put
@@ -72,7 +74,8 @@ Decimal's from ltr8-number.
 
 The owner, 2026-12-22, of the version that holds ltr8-number's part: "the next version will include
 all fixes with the version number to be determined when ready." No version of any of the three is
-set.
+set. The Java of this library builds against each at the commit of its port's `main` named above,
+its `DEPENDENCY_PINS`, and is released after they are.
 
 Proposed, and awaiting the owner:
 
@@ -114,17 +117,22 @@ The name is decided. The owner, 2026-12-22: "\"ltr8-http-structured-fields\" agr
 restrictions on library names like maven central/pypi/etc?" No registry's length rule is reached by
 the names below.
 
+Of the Java's package, the owner: "structuredfields is probably a good idea.. what would it look
+like across languages? ltr8-structuredfields?" The Java's writer built its module and package as
+`io.ltr8.http.structuredfields` on those words. Whether the project's name changes, and with it
+every name below, is open: the owner has not chosen, and nothing here decides it.
+
 | What | Name | State |
 | ---- | ---- | ----- |
 | The hub | `ltr8-io/ltr8-http-structured-fields` | made |
 | A port's repository | `ltr8-io/ltr8-http-structured-fields-<language>` | the family's pattern; each made on the owner's word |
-| The Java port's repository | `ltr8-io/ltr8-http-structured-fields-java` | made, on the owner's word, with no implementation |
+| The Java port's repository | `ltr8-io/ltr8-http-structured-fields-java` | made, on the owner's word; its first implementation on its `main`, not released |
 | Maven Central | `io.ltr8:ltr8-http-structured-fields` | the family's pattern |
 | npm | `@ltr8/http-structured-fields` | the family's pattern |
 | PyPI and crates.io | `ltr8-http-structured-fields` | the family's pattern |
 | The Go module | `ltr8.io/http-structured-fields` | the family's pattern |
 | The website | `https://ltr8.io/http-structured-fields` | the family's pattern; the website's agent makes it |
-| The Java module and package | `io.ltr8.http.structured.fields` | proposed: the name with each hyphen a dot |
+| The Java module and package | proposed `io.ltr8.http.structured.fields`; the Java built `io.ltr8.http.structuredfields` | the hub proposed the name with each hyphen a dot; the Java's writer chose one word on the owner's words above; the owner is deciding |
 | The Python import | `ltr8.http_structured_fields` | proposed: the name after `ltr8-` with its hyphens as underscores, as `ltr8.unicode_units` |
 | The Go package | `structured` | proposed: one word, as `units` and `identifier` are of their modules |
 
@@ -188,13 +196,24 @@ the corpus in these places:
 ## The questions
 
 None is fixed. Each joins this table with its name in each port when the first port names it. The
-corpus asks these:
+corpus asks these, and the Java's names are its writer's, on its `main`, not released, awaiting the
+owner:
 
 | Question | Java | TypeScript | Python | Go | Rust |
 | -------- | ---- | ---------- | ------ | -- | ---- |
-| Read a List from a text | | | | | |
-| Read a Dictionary from a text | | | | | |
-| Read an Item from a text | | | | | |
-| Read any of them from octets, a capability | | | | | |
-| Make a parser with `max_length` and `min_length` | | | | | |
-| Write a List, a Dictionary or an Item | | | | | |
+| Read a List from a text | `SfList.parse`, `tryParse`, `isValid` | | | | |
+| Read a Dictionary from a text | `SfDictionary.parse`, `tryParse`, `isValid` | | | | |
+| Read an Item from a text | `SfItem.parse`, `tryParse`, `isValid` | | | | |
+| Read any of them from octets, a capability | `StructuredFieldParser.parse(byte[], from, to)` | | | | |
+| Read a range of a larger text | `StructuredFieldParser.parse(CharSequence, from, to)` | | | | |
+| Make a parser with `max_length` and `min_length` | `SfList.parser()`, `SfDictionary.parser()`, `SfItem.parser()`, then `maxLength`, `minLength` and `build()` | | | | |
+| Write a List, a Dictionary or an Item | `toString()`; a value refused as it is made | | | | |
+| A read's refusal | the sealed `StructuredFieldParserException`, over `StructuredFieldSyntaxException` (27 reasons, `index()`) and `StructuredFieldConstraintException` (`MIN_LENGTH`, `MAX_LENGTH`, `bound()`) | | | | |
+| A writer's refusal | `StructuredFieldValueException` (7 reasons), outside the sealed base | | | | |
+
+The Java's values, under point 9 of the first issue and awaiting the owner: `SfList`,
+`SfDictionary`, `SfItem`, `InnerList` and `Parameters`; and the bare items `SfInteger` over a
+`long`, `SfDecimal` over a `BigDecimal` rounded as it is made, where point 9 proposes rounding
+when written, `SfString`, `SfToken` and `SfDisplayString` over a `String`, `SfByteSequence` over
+octets, `SfBoolean`, and `SfDate` over an `Instant`. `docs/differences.md` says what the Java
+counts and chose.
