@@ -62,7 +62,7 @@ of it is released.
 | A Decimal's text, rounded to three places | ltr8-number | a writer of an exact decimal to a number of places, `half_even` among its roundings, refusing past `max_integer_digits` as a constraint | ltr8-io/ltr8-number#72, points 7 to 10 | ruled on that issue; not yet written |
 | A Date's count of seconds | ltr8-datetime | a reader of seconds from the epoch, which answers the text, the count as the host's integer, and the host's own type for an instant | ltr8-io/ltr8-datetime#58 | the hub's cases merged; the Java being written |
 | The bound on a Date's digits | ltr8-datetime | a bound on the count's digits as written, an option unset unless given | ltr8-io/ltr8-datetime#58 | ruled on that issue; its name, its range and its refusal not ruled |
-| A Byte Sequence's base64, read | ltr8-bytes | `allow_missing_padding`, off unless set; and in the Java, a reason and an index for every refusal | ltr8-io/ltr8-bytes#55 and #54 | the hub's cases merged; the Java's merged on its `main` |
+| A Byte Sequence's base64, read | ltr8-bytes | `allow_missing_padding`, off unless set; and in the Java, a reason and an index for every refusal | ltr8-io/ltr8-bytes#55 and #54 | the hub's cases merged; the Java's merged on its `main`; #55 open, its option and each of its points proposed and awaiting the owner |
 
 Of the Date's bound, the owner, 2026-12-22: "\"ltr8-datetime: a digit bound for the Date.\" agree..
 don't put a dependency on ltr8-number though." The inner quotation is the heading of the point put
@@ -141,8 +141,28 @@ each reading that RFC 9651, the family's rules and the rulings leave open, with 
   at its index, as section 4.2's first step.
 - **The imports' maps**: ltr8-number's `CHARACTER` and `END`, ltr8-datetime's `DIGIT` and
   ltr8-bytes' `LENGTH`, `PADDING` and `TRAILING`, each onto this library's reason and index.
+- **Every setting of each import, the range handed and its length**
+  (`conformance/cases/README.md`, The imports). ltr8-number's `scan`, under `allow_leading_zeros`,
+  `refuse_exponent` and the bounds 15, 12 and 3, is handed the text from the number's start to the
+  text's end, and holds no length. ltr8-datetime's `epoch-seconds`, under `allow_leading_zeros`,
+  `max_digits` 15, `min` -999999999999999 and `max` 999999999999999, is handed the sign and no more
+  than sixteen digits, with `max_length` 17, so that its own length never refuses what this library
+  refuses at the sixteenth digit. ltr8-bytes' `base64`, under `allow_missing_padding`, is handed the
+  content between the colons, whose octets never reach its 16 MiB. ltr8-io/ltr8-bytes#55 is open,
+  and three rows of The choices rest on its points: `missing-padding-read` on point 1,
+  `pad-bits-read` and `extra-padding-refused` on point 2, and `length-at-content-start` on point 3.
 - **Two options**, `max_length`, 32,768 code points by default and 262,144 at most, and
-  `min_length`, each a constraint on the text judged first. No limit.
+  `min_length`, each a constraint on the text judged first. No limit. A 0 is a figure set, as
+  ltr8-datetime has it, and a port that cannot hold -1 passes the two cases that state it.
+
+**The default length: the facts, not decided.** RFC 9651 section 3.2: "Parsers MUST support
+Dictionaries containing at least 1024 key/value pairs and keys with at least 64 characters."
+Appendix A.1: "Implementations are allowed to limit the size of different structures, subject to
+the minimums defined for each type." No least size of a whole field is set. Read together, the
+least such Dictionary is 66,559 characters with `,` between members, 67,582 as written with `, `,
+and 69,630 as `key=1`: the proposed default of 32,768 refuses all three, and the ceiling of 262,144
+reads them. Read apart, every least size fits under 32,768, the longest a Byte Sequence at 21,850
+characters. Neither reading is chosen beyond the proposal that stands: the owner decides.
 
 The draft in Java (ltr8-io/ltr8-http-java#28) has the same 27 reasons of a read, and parts from
 the corpus in these places:

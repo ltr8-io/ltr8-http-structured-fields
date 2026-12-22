@@ -4,6 +4,11 @@ Copyright (c) 2026, Litterat Pty Ltd.
 conformance/structured-field-tests/ holds the HTTP working group's tests for Structured Field
 Values, from https://github.com/httpwg/structured-field-tests, unchanged:
 Copyright (c) 2018- IETF Trust and the persons identified as authors of the code. All rights
-reserved. They are used under the licence in conformance/structured-field-tests/LICENSE.md. No name of
-the Internet Society, the IETF, the IETF Trust or a contributor is used to endorse or promote this
-library.
+reserved. They are used under the licence in conformance/structured-field-tests/LICENSE.md.
+
+The families conformance/cases/httpwg-*.json are derived from those files, in modified form: each
+test converted to a case, with this library's answer. They are redistributed under the same
+licence, with this notice and the licence's conditions and disclaimer, which LICENSE.md holds.
+
+No name of the Internet Society, the IETF, the IETF Trust or a contributor is used to endorse or
+promote this library.

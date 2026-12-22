@@ -84,3 +84,9 @@ happens to it.
 Copyright (c) 2026, [Litterat Pty Ltd](https://litterat.io).
 
 Apache License 2.0; see [LICENSE](LICENSE).
+
+The HTTP working group's tests in `conformance/structured-field-tests/` are carried unchanged, and
+the families `conformance/cases/httpwg-*.json` are derived from them in modified form. Both are
+under the working group's licence, in
+[`conformance/structured-field-tests/LICENSE.md`](conformance/structured-field-tests/LICENSE.md),
+whose notice goes with them; [NOTICE](NOTICE) says so.

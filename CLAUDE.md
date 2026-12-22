@@ -21,8 +21,8 @@ The hub is made, and its first corpus is proposed in `conformance/cases/`, with 
 group's tests carried in `conformance/structured-field-tests/`. No port exists, and nothing is
 released. The open decisions are this hub's first issue: the languages and their order, where the
 Java comes from, the dependencies, the default maximum length, the refusals, the types each port
-answers with, the suite, the first version and the port repositories. Each is the owner's to rule. Until it is
-ruled, what is written of it here and in `docs/` is a proposal and says so.
+answers with, the suite, the first version and the port repositories. Each is the owner's to rule.
+Until it is ruled, what is written of it here and in `docs/` is a proposal and says so.
 
 ## The project
 
