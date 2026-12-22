@@ -7,8 +7,8 @@ reader's author needs. Its first sections are the contract every ltr8 hub's suit
 for byte with ltr8-io-standards' `docs/case-format.md`; the later ones are this hub's formats,
 values, reasons, options and families.
 
-The cases are the first corpus, a proposal: no port reads them yet, and what they answer awaits the
-owner where this hub's sections say so.
+The cases are the first corpus, a proposal: the Java reads them, on its `main`, not released, and
+what they answer awaits the owner where this hub's sections say so.
 
 The cases are written to version 2 of the case format.
 
@@ -411,7 +411,7 @@ refusal.
 | `STRING_UNCLOSED` | 4.2.5: the end before the closing `"` | the end |
 | `BYTE_SEQUENCE_UNCLOSED` | 4.2.7: no `:` after the opening one | the end |
 | `BYTE_SEQUENCE_CHARACTER` | 4.2.7: a character outside the base64 alphabet and `=` | that character |
-| `BYTE_SEQUENCE_LENGTH` | 4.2.7, as ltr8-bytes reads it: a content of 4n+1 characters not ending in `=` | the content's first character (a choice, below) |
+| `BYTE_SEQUENCE_LENGTH` | 4.2.7, as ltr8-bytes reads it: a content of 4n+1 characters not ending in `=`, judged over the whole content before `BYTE_SEQUENCE_PADDING`, so that `:=TWFu:` is `BYTE_SEQUENCE_LENGTH` | the content's first character (a choice, below) |
 | `BYTE_SEQUENCE_PADDING` | 4.2.7, as ltr8-bytes reads it: a `=` where none may stand, or a character after complete padding | that character |
 | `BOOLEAN_VALUE` | 4.2.8: neither `0` nor `1` after `?` | that character, or the end |
 | `DATE_DECIMAL` | 4.2.9: a point after a Date's digits | the point (a choice, below) |

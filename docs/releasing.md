@@ -4,8 +4,9 @@ A release is of a port's version, to its language's registry, by the steps in th
 `CLAUDE.md`. A minor or major version is released in every port; a patch in one. What is common is
 here.
 
-No port is implemented and no version is set. The first version is the owner's to name, when the
-ports are ready.
+No port is released and no version is set. The Java has its first implementation on its `main`,
+built against ltr8-number, ltr8-datetime and ltr8-bytes at commits no release holds, so it waits
+for their releases. The first version is the owner's to name, when the ports are ready.
 
 ## The project version
 

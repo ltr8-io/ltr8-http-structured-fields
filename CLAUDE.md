@@ -18,8 +18,12 @@ here.
 ## Where things stand
 
 The hub is made, and its first corpus is proposed in `conformance/cases/`, with the HTTP working
-group's tests carried in `conformance/structured-field-tests/`. The Java port's repository
-exists, with its build and no implementation, and nothing is released. The open decisions are this
+group's tests carried in `conformance/structured-field-tests/`. The Java port has its first
+implementation on its `main`, not released, at `139e9da`: it reads every case of the suite at
+`9b1b2bc`, 8,659, and declares no capability it lacks. It builds against ltr8-number, ltr8-datetime
+and ltr8-bytes at commits of their ports' `main` (its `DEPENDENCY_PINS`), so it is released after
+they are. Nothing is released. Where the Java had to choose under a point not ruled, its choice is
+the writer's and awaits the owner, and `docs/surface.md` says which. The open decisions are this
 hub's first issue: the languages and their order, where the Java comes from, the dependencies, the
 default maximum length, the refusals, the types each port answers with, the suite, the first
 version and the port repositories. Each is the owner's to rule. Until it is ruled, what is written
@@ -61,14 +65,14 @@ reading, and claims no more than the words.
 ## The ports
 
 Each is its own repository, with its own `CLAUDE.md`, build, history and release steps. Its
-issues are here. The Java port's holds its build, its CI and its rules, and no implementation.
+issues are here. The Java has its first implementation on its `main`, not released.
 Each other port's repository waits for the owner's word, and so do the other languages and their
 order. A port's repository is `ltr8-io/ltr8-http-structured-fields-<language>`, and its row joins
 this table when it is made.
 
 | Port | Directory | Repository | Package |
 | ---- | --------- | ---------- | ------- |
-| Java | `../../java/ltr8-http-structured-fields-java` | `ltr8-io/ltr8-http-structured-fields-java` | `io.ltr8:ltr8-http-structured-fields`, Maven Central; nothing published |
+| Java | `../../java/ltr8-http-structured-fields-java` | `ltr8-io/ltr8-http-structured-fields-java` | `io.ltr8:ltr8-http-structured-fields`, Maven Central; module and package `io.ltr8.http.structuredfields`; nothing published |
 
 ## On this machine
 

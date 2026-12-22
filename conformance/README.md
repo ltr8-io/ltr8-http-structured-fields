@@ -8,7 +8,8 @@ port's reader is written to in [`cases/README.md`](cases/README.md), which holds
 ltr8 hub's suite shares and then this hub's formats, values, reasons, options, choices and
 families. [`tools/`](tools/) writes and checks them. The HTTP working group's tests are carried
 unchanged in [`structured-field-tests/`](structured-field-tests/SOURCES.txt), and each is a case.
-The first corpus is a proposal, and awaits the owner; no port reads it yet.
+The first corpus is a proposal, and awaits the owner; the Java reads it, on its `main`, not
+released.
 
 ## What it is held to
 
