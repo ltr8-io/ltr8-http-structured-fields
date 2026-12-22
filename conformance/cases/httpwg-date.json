@@ -1,0 +1,19 @@
+{"family": "httpwg-date", "about": "The HTTP working group's tests of date.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-date.1.date-1970-01-01-00-00-00", "format": "item", "input": "@0", "accepted": {"bare_item": {"date": "0"}, "parameters": []}, "written": "@0"},
+{"id": "httpwg-date.2.date-2022-08-04-01-57-13", "format": "item", "input": "@1659578233", "accepted": {"bare_item": {"date": "1659578233"}, "parameters": []}, "written": "@1659578233"},
+{"id": "httpwg-date.3.date-1917-05-30-22-02-47", "format": "item", "input": "@-1659578233", "accepted": {"bare_item": {"date": "-1659578233"}, "parameters": []}, "written": "@-1659578233"},
+{"id": "httpwg-date.4.date-2-31", "format": "item", "input": "@2147483648", "accepted": {"bare_item": {"date": "2147483648"}, "parameters": []}, "written": "@2147483648"},
+{"id": "httpwg-date.5.date-2-32", "format": "item", "input": "@4294967296", "accepted": {"bare_item": {"date": "4294967296"}, "parameters": []}, "written": "@4294967296"},
+{"id": "httpwg-date.6.interoperability-max-date-9999-12-31-00-00-00", "format": "item", "input": "@253402214400", "accepted": {"bare_item": {"date": "253402214400"}, "parameters": []}, "written": "@253402214400"},
+{"id": "httpwg-date.7.interoperability-min-date-0001-01-01-00-00-00", "format": "item", "input": "@-62135596800", "accepted": {"bare_item": {"date": "-62135596800"}, "parameters": []}, "written": "@-62135596800"},
+{"id": "httpwg-date.8.date-decimal", "format": "item", "input": "@1659578233.12", "refused": {"reason": "DATE_DECIMAL", "index": 11}},
+{"id": "httpwg-date.9.syntactic-max-date-999-999-999-999-999", "format": "item", "input": "@999999999999999", "accepted": {"bare_item": {"date": "999999999999999"}, "parameters": []}, "written": "@999999999999999"},
+{"id": "httpwg-date.10.syntactic-min-date-999-999-999-999-999", "format": "item", "input": "@-999999999999999", "accepted": {"bare_item": {"date": "-999999999999999"}, "parameters": []}, "written": "@-999999999999999"},
+{"id": "httpwg-date.11.too-large-syntactic-date-1-000-000-000-000-000", "format": "item", "input": "@1000000000000000", "refused": {"reason": "INTEGER_DIGITS", "index": 16}},
+{"id": "httpwg-date.12.too-small-syntactic-date-1-000-000-000-000-000", "format": "item", "input": "@-1000000000000000", "refused": {"reason": "INTEGER_DIGITS", "index": 17}},
+{"id": "httpwg-date.13.date-with-negative-zero", "format": "item", "input": "@-0", "accepted": {"bare_item": {"date": "0"}, "parameters": []}, "written": "@0"},
+{"id": "httpwg-date.14.date-empty", "format": "item", "input": "@", "refused": {"reason": "NUMBER_DIGIT", "index": 1}},
+{"id": "httpwg-date.15.date-sign-only", "format": "item", "input": "@-", "refused": {"reason": "NUMBER_DIGIT", "index": 2}},
+{"id": "httpwg-date.16.date-space", "format": "item", "input": "@ 12345678", "refused": {"reason": "NUMBER_DIGIT", "index": 1}},
+{"id": "httpwg-date.17.date-non-digit", "format": "item", "input": "@abc", "refused": {"reason": "NUMBER_DIGIT", "index": 1}}
+]}

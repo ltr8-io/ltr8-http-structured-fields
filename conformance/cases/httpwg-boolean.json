@@ -1,0 +1,14 @@
+{"family": "httpwg-boolean", "about": "The HTTP working group's tests of boolean.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-boolean.1.basic-true-boolean", "format": "item", "input": "?1", "accepted": {"bare_item": {"boolean": true}, "parameters": []}, "written": "?1"},
+{"id": "httpwg-boolean.2.basic-false-boolean", "format": "item", "input": "?0", "accepted": {"bare_item": {"boolean": false}, "parameters": []}, "written": "?0"},
+{"id": "httpwg-boolean.3.unknown-boolean", "format": "item", "input": "?Q", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.4.whitespace-boolean", "format": "item", "input": "? 1", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.5.negative-zero-boolean", "format": "item", "input": "?-0", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.6.t-boolean", "format": "item", "input": "?T", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.7.f-boolean", "format": "item", "input": "?F", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.8.t-boolean", "format": "item", "input": "?t", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.9.f-boolean", "format": "item", "input": "?f", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.10.spelled-out-true-boolean", "format": "item", "input": "?True", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.11.spelled-out-false-boolean", "format": "item", "input": "?False", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}},
+{"id": "httpwg-boolean.12.boolean-prefix-only", "format": "item", "input": "?", "refused": {"reason": "BOOLEAN_VALUE", "index": 1}}
+]}

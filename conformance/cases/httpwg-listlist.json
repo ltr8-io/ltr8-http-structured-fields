@@ -1,0 +1,14 @@
+{"family": "httpwg-listlist", "about": "The HTTP working group's tests of listlist.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-listlist.1.basic-list-of-lists", "format": "list", "input": "(1 2), (42 43)", "accepted": [{"inner_list": [{"bare_item": {"integer": "1"}, "parameters": []}, {"bare_item": {"integer": "2"}, "parameters": []}], "parameters": []}, {"inner_list": [{"bare_item": {"integer": "42"}, "parameters": []}, {"bare_item": {"integer": "43"}, "parameters": []}], "parameters": []}], "written": "(1 2), (42 43)"},
+{"id": "httpwg-listlist.2.single-item-list-of-lists", "format": "list", "input": "(42)", "accepted": [{"inner_list": [{"bare_item": {"integer": "42"}, "parameters": []}], "parameters": []}], "written": "(42)"},
+{"id": "httpwg-listlist.3.empty-item-list-of-lists", "format": "list", "input": "()", "accepted": [{"inner_list": [], "parameters": []}], "written": "()"},
+{"id": "httpwg-listlist.4.empty-middle-item-list-of-lists", "format": "list", "input": "(1),(),(42)", "accepted": [{"inner_list": [{"bare_item": {"integer": "1"}, "parameters": []}], "parameters": []}, {"inner_list": [], "parameters": []}, {"inner_list": [{"bare_item": {"integer": "42"}, "parameters": []}], "parameters": []}], "written": "(1), (), (42)"},
+{"id": "httpwg-listlist.5.extra-whitespace-list-of-lists", "format": "list", "input": "(  1  42  )", "accepted": [{"inner_list": [{"bare_item": {"integer": "1"}, "parameters": []}, {"bare_item": {"integer": "42"}, "parameters": []}], "parameters": []}], "written": "(1 42)"},
+{"id": "httpwg-listlist.6.wrong-whitespace-list-of-lists", "format": "list", "input": "(1\t 42)", "refused": {"reason": "INNER_LIST_SEPARATOR", "index": 2}},
+{"id": "httpwg-listlist.7.no-trailing-parenthesis-list-of-lists", "format": "list", "input": "(1 42", "refused": {"reason": "INNER_LIST_UNCLOSED", "index": 5}},
+{"id": "httpwg-listlist.8.no-trailing-parenthesis-middle-list-of-lists", "format": "list", "input": "(1 2, (42 43)", "refused": {"reason": "INNER_LIST_SEPARATOR", "index": 4}},
+{"id": "httpwg-listlist.9.no-spaces-in-inner-list", "format": "list", "input": "(abc\"def\"?0123*dXZ3*xyz)", "refused": {"reason": "INNER_LIST_SEPARATOR", "index": 4}},
+{"id": "httpwg-listlist.10.no-closing-parenthesis", "format": "list", "input": "(", "refused": {"reason": "INNER_LIST_UNCLOSED", "index": 1}},
+{"id": "httpwg-listlist.11.nested-inner-lists", "format": "list", "input": "((1))", "refused": {"reason": "BARE_ITEM", "index": 1}},
+{"id": "httpwg-listlist.12.dictionary-in-inner-list", "format": "list", "input": "(a=1)", "refused": {"reason": "INNER_LIST_SEPARATOR", "index": 2}}
+]}

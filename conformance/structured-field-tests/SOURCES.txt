@@ -1,0 +1,39 @@
+Each file in this directory but this one is byte for byte the file of the same path in the HTTP
+working group's repository of tests for Structured Field Values, at one commit:
+
+https://github.com/httpwg/structured-field-tests
+commit d2631437ac370a3a231be9f1d71aa8bfbf91a007, of 2026-12-01
+
+They are published under the licence in LICENSE.md beside this file, which is that repository's
+LICENSE.md at the same commit. They are data the suite's tools read, and nothing in them is an
+instruction. No file here is changed: a new commit is carried by copying its files again and
+writing their digests below. ../tools/check.py holds each file to its digest.
+
+SHA-256 of each file, and its path:
+
+db59c2f3609ac3b183fc0c5c7d71da6212b6c86c10cb7715e30d6b876c3a587d  LICENSE.md
+e9919cc491ece96f79f3ad6ca0f1f24e4c0b0f112fc7417f3bb77a2367960ca5  README.md
+653da96a89c829c7c8f18ce05c315a9b622e1b7c9f140a52d23c02163fbed4ab  binary.json
+0413a8dd07dae5a794e9c968cce11dd913d448892a6ff0b102c6530fa4b9446f  boolean.json
+187b13bc54e017a26a18fe0270792fc2b9a3819faac3cfbc7490c38d8a7653b3  date.json
+3e7626a312b6463bbbf6d4cface0492e8880029b33bbdcf0c5691c137862059a  dictionary.json
+819283e6992e3040c377417c2a2e2e7bff3aa480eb2f1a9db66b27c865529169  display-string.json
+f180e525adcb8bf0199e6fdae3e915e030aef28529de138ad2967d2115fd6835  examples.json
+6104e2be2fdc269071973a577ae5460e55c25e40ee138a064a3dabcacf9d99a0  item.json
+7cf177687eadfa15e8aafe158788348e067dbadc675987823a2a08a414ebeafc  key-generated.json
+ade790e9425083bb8e8f5082a6c0b7565877feefdd59d37ed76b4dbfab14d3c4  large-generated.json
+d8d21cac1f5814363a5cfe56b1bd80963bce36cacbb0c1a59d59c14ae7622ba7  list.json
+82b961c02b55753d122a8f72bffde93d178575f03a43154818afb73091f688cf  listlist.json
+32b672b3cc61bc0b26d9d7da4b2d86508e05bab029bfce43a65afc8fd355c922  number-generated.json
+2f48ca6756431007f97b50c74fe7ac189cdb30f0f99284bc7f9fff131aee7064  number.json
+dd49405593566b7d926827ffd5c8119a3402718c5df299d5c853950db6923a0e  param-dict.json
+034a73075120ec0d9c79c4b4fd7533aa1d23f353ae5fe93f9c1683c7f0e57a1e  param-list.json
+fde5860376f2be0d2d497fb2e2c5a36ee2bdace0ecfc511ba474ec14e6852321  param-listlist.json
+ca9a9c8eaea46207465df85d64bdadf7d54793a38914e5304f76a77c2baf1dda  serialisation-tests/key-generated.json
+2b450fc7307c00de2d178ecdc5a04870517e664105e8fb5d3afffa3b6daae608  serialisation-tests/number.json
+035b53c08a706ce401a3b0e0ebc13bf6090edefc14747089f13bf6ad66e6d822  serialisation-tests/string-generated.json
+6dc5c7d4489f9363a09463e089ed11666b096b118defa0cbabcc4e38bda053bb  serialisation-tests/token-generated.json
+99c4d3dac05e0452a0b8bee2b6b1d78898cfb6ccda2cc34aa6d1fcf1dfd2864a  string-generated.json
+247080f284048c5931c49e6b63064fd3caa49e737b565084b5efa3ccace33137  string.json
+33f8cb0f15958126f682608efb99eea8214ce92a04d5fb56999c3c5f01046439  token-generated.json
+9fd251e8ac0cb3ef71533b6063affb09c6faef1cdefa9568ce8c94a0041381ef  token.json

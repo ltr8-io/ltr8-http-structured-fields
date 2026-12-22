@@ -1,2 +1,9 @@
 ltr8-http-structured-fields
 Copyright (c) 2026, Litterat Pty Ltd.
+
+conformance/structured-field-tests/ holds the HTTP working group's tests for Structured Field
+Values, from https://github.com/httpwg/structured-field-tests, unchanged:
+Copyright (c) 2018- IETF Trust and the persons identified as authors of the code. All rights
+reserved. They are used under the licence in conformance/structured-field-tests/LICENSE.md. No name of
+the Internet Society, the IETF, the IETF Trust or a contributor is used to endorse or promote this
+library.

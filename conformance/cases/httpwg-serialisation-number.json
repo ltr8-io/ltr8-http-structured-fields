@@ -1,0 +1,19 @@
+{"family": "httpwg-serialisation-number", "about": "The HTTP working group's tests of serialisation-tests/number.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-serialisation-number.1.too-big-positive-integer-serialize", "format": "item", "value": {"bare_item": {"integer": "1000000000000000"}, "parameters": []}, "refused": {"reason": "INTEGER_RANGE"}},
+{"id": "httpwg-serialisation-number.2.too-big-negative-integer-serialize", "format": "item", "value": {"bare_item": {"integer": "-1000000000000000"}, "parameters": []}, "refused": {"reason": "INTEGER_RANGE"}},
+{"id": "httpwg-serialisation-number.3.too-big-positive-decimal-serialize", "format": "item", "value": {"bare_item": {"decimal": "1000000000000.1"}, "parameters": []}, "refused": {"reason": "DECIMAL_RANGE"}},
+{"id": "httpwg-serialisation-number.4.too-big-negative-decimal-serialize", "format": "item", "value": {"bare_item": {"decimal": "-1000000000000.1"}, "parameters": []}, "refused": {"reason": "DECIMAL_RANGE"}},
+{"id": "httpwg-serialisation-number.5.decimal-rounds-up-to-too-many-integer-digits-serialize", "format": "item", "value": {"bare_item": {"decimal": "999999999999.9996"}, "parameters": []}, "refused": {"reason": "DECIMAL_RANGE"}},
+{"id": "httpwg-serialisation-number.6.decimal-with-12-integer-digits-and-no-rounding-serialize", "format": "item", "value": {"bare_item": {"decimal": "999999999999.999"}, "parameters": []}, "written": "999999999999.999"},
+{"id": "httpwg-serialisation-number.7.round-positive-odd-decimal-serialize", "format": "item", "value": {"bare_item": {"decimal": "0.0015"}, "parameters": []}, "written": "0.002"},
+{"id": "httpwg-serialisation-number.8.round-positive-even-decimal-serialize", "format": "item", "value": {"bare_item": {"decimal": "0.0025"}, "parameters": []}, "written": "0.002"},
+{"id": "httpwg-serialisation-number.9.round-negative-odd-decimal-serialize", "format": "item", "value": {"bare_item": {"decimal": "-0.0015"}, "parameters": []}, "written": "-0.002"},
+{"id": "httpwg-serialisation-number.10.round-negative-even-decimal-serialize", "format": "item", "value": {"bare_item": {"decimal": "-0.0025"}, "parameters": []}, "written": "-0.002"},
+{"id": "httpwg-serialisation-number.11.decimal-round-up-to-integer-part-serialize", "format": "item", "value": {"bare_item": {"decimal": "9.9995"}, "parameters": []}, "written": "10.0"},
+{"id": "httpwg-serialisation-number.12.round-tie-to-even-below-the-midpoint-as-a-float-serialize", "format": "item", "value": {"bare_item": {"decimal": "0.5015"}, "parameters": []}, "written": "0.502"},
+{"id": "httpwg-serialisation-number.13.round-negative-tie-to-even-below-the-midpoint-as-a-float-ser", "format": "item", "value": {"bare_item": {"decimal": "-0.5015"}, "parameters": []}, "written": "-0.502"},
+{"id": "httpwg-serialisation-number.14.round-tie-to-even-second-below-midpoint-witness-serialize", "format": "item", "value": {"bare_item": {"decimal": "0.5035"}, "parameters": []}, "written": "0.504"},
+{"id": "httpwg-serialisation-number.15.round-tie-to-even-above-the-midpoint-as-a-float-serialize", "format": "item", "value": {"bare_item": {"decimal": "2.0005"}, "parameters": []}, "written": "2.0"},
+{"id": "httpwg-serialisation-number.16.negative-decimal-rounds-to-zero-serialize", "format": "item", "value": {"bare_item": {"decimal": "-0.0001"}, "parameters": []}, "written": "0.0"},
+{"id": "httpwg-serialisation-number.17.negative-midpoint-decimal-rounds-tie-to-even-zero-serialize", "format": "item", "value": {"bare_item": {"decimal": "-0.0005"}, "parameters": []}, "written": "0.0"}
+]}

@@ -1,0 +1,13 @@
+{"family": "httpwg-list", "about": "The HTTP working group's tests of list.json, at the commit ../structured-field-tests/SOURCES.txt names, each with this library's answer.", "cases": [
+{"id": "httpwg-list.1.basic-list", "format": "list", "input": "1, 42", "accepted": [{"bare_item": {"integer": "1"}, "parameters": []}, {"bare_item": {"integer": "42"}, "parameters": []}], "written": "1, 42"},
+{"id": "httpwg-list.2.empty-list", "format": "list", "input": "", "accepted": [], "written": ""},
+{"id": "httpwg-list.3.leading-sp-list", "format": "list", "input": "  42, 43", "accepted": [{"bare_item": {"integer": "42"}, "parameters": []}, {"bare_item": {"integer": "43"}, "parameters": []}], "written": "42, 43"},
+{"id": "httpwg-list.4.single-item-list", "format": "list", "input": "42", "accepted": [{"bare_item": {"integer": "42"}, "parameters": []}], "written": "42"},
+{"id": "httpwg-list.5.no-whitespace-list", "format": "list", "input": "1,42", "accepted": [{"bare_item": {"integer": "1"}, "parameters": []}, {"bare_item": {"integer": "42"}, "parameters": []}], "written": "1, 42"},
+{"id": "httpwg-list.6.extra-whitespace-list", "format": "list", "input": "1 , 42", "accepted": [{"bare_item": {"integer": "1"}, "parameters": []}, {"bare_item": {"integer": "42"}, "parameters": []}], "written": "1, 42"},
+{"id": "httpwg-list.7.tab-separated-list", "format": "list", "input": "1\t,\t42", "accepted": [{"bare_item": {"integer": "1"}, "parameters": []}, {"bare_item": {"integer": "42"}, "parameters": []}], "written": "1, 42"},
+{"id": "httpwg-list.8.two-line-list", "format": "list", "input": "1, 42", "accepted": [{"bare_item": {"integer": "1"}, "parameters": []}, {"bare_item": {"integer": "42"}, "parameters": []}], "written": "1, 42"},
+{"id": "httpwg-list.9.trailing-comma-list", "format": "list", "input": "1, 42,", "refused": {"reason": "TRAILING_COMMA", "index": 6}},
+{"id": "httpwg-list.10.empty-item-list", "format": "list", "input": "1,,42", "refused": {"reason": "BARE_ITEM", "index": 2}},
+{"id": "httpwg-list.11.empty-item-list-multiple-field-lines", "format": "list", "input": "1, , 42", "refused": {"reason": "BARE_ITEM", "index": 3}}
+]}
