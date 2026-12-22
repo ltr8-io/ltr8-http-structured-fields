@@ -1,0 +1,133 @@
+# The questions, and what each port calls them
+
+A port is the same questions in its language's idiom. This is the map: a question is asked of every
+port, under the name its row gives. A name a port adds or changes is added or changed here in the
+same change.
+
+No question is fixed yet, and no port exists. This page says what RFC 9651 reads and writes, what
+the library imports from the other ltr8 libraries and what it keeps, and the names that follow from
+the project's. Each line says whether it is decided, and by whom, or proposed. A proposal awaits
+the owner; the open decisions are the project's first issue. Before a port's first version its
+names are free; after it, a rename is a major version.
+
+## What RFC 9651 reads and writes
+
+RFC 9651 defines its types in section 3, the reading of a field's text in section 4.2 and the
+writing of a value in section 4.1. A field is read as the type the caller names, a
+"field_type (one of "dictionary", "list", or "item")" (section 4.2). A field sent as several lines
+is read as one value: "parsers MUST combine all field lines in the same section (header or
+trailer) that case-insensitively match the field name into one comma-separated field-value"
+(section 4.2). Whether the caller or the library joins them is for the surface to settle.
+
+| Type | Section | What it holds | Read | Written |
+| ---- | ------- | ------------- | ---- | ------- |
+| List | 3.1 | members, each an Item or an Inner List | 4.2.1 | 4.1.1 |
+| Inner List | 3.1.1 | Items, and parameters | 4.2.1.2 | 4.1.1.1 |
+| Parameters | 3.1.2 | an ordered map of keys to bare items | 4.2.3.2 | 4.1.1.2 |
+| Dictionary | 3.2 | an ordered map of keys to members | 4.2.2 | 4.1.2 |
+| Item | 3.3 | a bare item, and parameters | 4.2.3 | 4.1.3 |
+| Integer | 3.3.1 | -999,999,999,999,999 to 999,999,999,999,999 | 4.2.4 | 4.1.4 |
+| Decimal | 3.3.2 | at most 12 digits before the point and 3 after | 4.2.4 | 4.1.5 |
+| String | 3.3.3 | the characters `%x20-7E`, with `"` and `\` escaped | 4.2.5 | 4.1.6 |
+| Token | 3.3.4 | a letter or `*`, then `tchar`, `:` and `/` | 4.2.6 | 4.1.7 |
+| Byte Sequence | 3.3.5 | octets, written in base64 between colons | 4.2.7 | 4.1.8 |
+| Boolean | 3.3.6 | `?1` or `?0` | 4.2.8 | 4.1.9 |
+| Date | 3.3.7 | seconds from 1970-01-01T00:00:00Z, as `@` and an Integer | 4.2.9 | 4.1.10 |
+| Display String | 3.3.8 | Unicode scalar values, percent-encoded UTF-8 within `%"` and `"` | 4.2.10 | 4.1.11 |
+
+The ABNF of Appendix C illustrates the syntax and is not normative: "If there is disagreement
+between the parsing algorithms and ABNF, the specified algorithms take precedence."
+
+The grammar of a field itself, RFC 9110 section 5, is not this library's. It is ltr8-http's.
+
+## What is imported
+
+The owner, 2026-12-22, of the draft in Java that read RFC 9651 inside ltr8-http
+(ltr8-io/ltr8-http-java#28): "I agree it shouldn't. It re-implements various mini-parsers that could
+be imported from other ltr8-* and it is large enough to be its own project." And of what it
+imports: "In terms of the imports vs building your own. ltr8-number should have an option for
+accepting leading zeros.  and datetime should have a epoch seconds reader.  So its also a question
+of providing lenient options to parsers."
+
+So it is decided that the library imports its reading of a number from ltr8-number, of a count of
+seconds from ltr8-datetime and of base64 from ltr8-bytes, each through an option or a reader those
+libraries add. What each adds is settled at that library's hub, by the issue the table names. None
+of it is released.
+
+| Part | From | What that library adds | Its issue | State there |
+| ---- | ---- | ---------------------- | --------- | ----------- |
+| An Integer's and a Decimal's grammar: leading zeros read, no exponent | ltr8-number | `allow_leading_zeros` and `refuse_exponent`, switches of its grammar | ltr8-io/ltr8-number#71 | the hub's cases merged; the ports being written |
+| The bounds on their digits: 15, or 12 and 3 | ltr8-number | `max_integer_digits`, `max_decimal_integer_digits` and `max_fraction_digits`, bounds of its grammar, refused as syntax, `CHARACTER` at the first character past a bound, and in `scan` too | ltr8-io/ltr8-number#72 | ruled on that issue; not yet written |
+| An Integer's and a Decimal's value | ltr8-number | nothing: its read of an `int64` and of a decimal, as they are | ltr8-io/ltr8-number#72, point 6 | ruled on that issue |
+| A Decimal's text, rounded to three places | ltr8-number | a writer of an exact decimal to a number of places, `half_even` among its roundings, refusing past `max_integer_digits` as a constraint | ltr8-io/ltr8-number#72, points 7 to 10 | ruled on that issue; not yet written |
+| A Date's count of seconds | ltr8-datetime | a reader of seconds from the epoch, which answers the text, the count as the host's integer, and the host's own type for an instant | ltr8-io/ltr8-datetime#58 | the hub's cases merged; the Java being written |
+| The bound on a Date's digits | ltr8-datetime | a bound on the count's digits as written, an option unset unless given | ltr8-io/ltr8-datetime#58 | ruled on that issue; its name, its range and its refusal not ruled |
+| A Byte Sequence's base64, read | ltr8-bytes | `allow_missing_padding`, off unless set; and in the Java, a reason and an index for every refusal | ltr8-io/ltr8-bytes#55 and #54 | the hub's cases merged; the Java's merged on its `main` |
+
+Of the Date's bound, the owner, 2026-12-22: "\"ltr8-datetime: a digit bound for the Date.\" agree..
+don't put a dependency on ltr8-number though." The inner quotation is the heading of the point put
+to the owner. So ltr8-datetime reads and counts its own digits, and does not depend on ltr8-number.
+This library imports the Date's bound from ltr8-datetime, as it imports the Integer's and the
+Decimal's from ltr8-number.
+
+The owner, 2026-12-22, of the version that holds ltr8-number's part: "the next version will include
+all fixes with the version number to be determined when ready." No version of any of the three is
+set.
+
+Proposed, and awaiting the owner:
+
+- **The rest of the imports.** A Byte Sequence's base64 written by ltr8-bytes' writer, which pads
+  and writes zero pad bits as section 4.1.8 asks. A text's length counted in code points by
+  ltr8-unicode-units, as every ltr8 library counts it by the owner's rule. A Display String's UTF-8
+  judged by ltr8-unicode-units, and a value to be written checked there for a lone surrogate, as
+  the draft does.
+- **What is not imported.** Nothing from ltr8-internet: RFC 9651's percent-encoding reads
+  lower-case hexadecimal digits alone and leaves every other visible character raw, which is no
+  URI's percent-encoding. Nothing from ltr8-http: a Token and a String are RFC 9651's, and not RFC
+  9110's `token` and `quoted-string`.
+- **The runtime dependencies** that follow: ltr8-unicode-units, ltr8-bytes, ltr8-number and
+  ltr8-datetime, each at the version that holds what is imported.
+
+## What the library keeps
+
+Proposed, and awaiting the owner: what RFC 9651 alone defines.
+
+- The text turned into ASCII (section 4.2, step 1), the spaces and OWS between members, and the
+  structure: Lists, Inner Lists, Dictionaries, Parameters and keys.
+- The String, the Token, the Boolean, and the Display String's percent-decoding.
+- A Byte Sequence's alphabet (section 4.2.7, step 6), judged before the content goes to ltr8-bytes.
+- A Date's `@`, and its refusal of a Decimal.
+- The map from an import's refusal to this library's reason and index. ltr8-number refuses with
+  `CHARACTER` and `END` at an index, and this library names the fault by the character before that
+  index and the one at it, as ltr8-io/ltr8-number#72 sets out. ltr8-bytes' and ltr8-datetime's
+  refusals are mapped the same way. No refusal of an import holds anything of the input, and no map
+  reads the text again.
+- The Integer's range on a write (section 4.1.4), and a value's other checks before it is written.
+
+Once the imports are released, the library keeps no count of digits of its own.
+
+## The names
+
+The name is decided. The owner, 2026-12-22: "\"ltr8-http-structured-fields\" agree.. any length
+restrictions on library names like maven central/pypi/etc?" No registry's length rule is reached by
+the names below.
+
+| What | Name | State |
+| ---- | ---- | ----- |
+| The hub | `ltr8-io/ltr8-http-structured-fields` | made |
+| A port's repository | `ltr8-io/ltr8-http-structured-fields-<language>` | the family's pattern; each made on the owner's word |
+| Maven Central | `io.ltr8:ltr8-http-structured-fields` | the family's pattern |
+| npm | `@ltr8/http-structured-fields` | the family's pattern |
+| PyPI and crates.io | `ltr8-http-structured-fields` | the family's pattern |
+| The Go module | `ltr8.io/http-structured-fields` | the family's pattern |
+| The website | `https://ltr8.io/http-structured-fields` | the family's pattern; the website's agent makes it |
+| The Java module and package | `io.ltr8.http.structured.fields` | proposed: the name with each hyphen a dot |
+| The Python import | `ltr8.http_structured_fields` | proposed: the name after `ltr8-` with its hyphens as underscores, as `ltr8.unicode_units` |
+| The Go package | `structured` | proposed: one word, as `units` and `identifier` are of their modules |
+
+## The questions
+
+None is fixed. Each joins this table with its name in each port when the suite states it.
+
+| Question | Java | TypeScript | Python | Go | Rust |
+| -------- | ---- | ---------- | ------ | -- | ---- |
