@@ -100,6 +100,7 @@ WRITE_REASONS = (
 # makes it the other way, or None where the cases that rest on it are named where they are made.
 CHOICES = (
     ("escape-at-following", "escape-at-escape"),
+    ("escape-character-first", "two-first"),
     ("length-at-content-start", "length-at-colon"),
     ("date-point-first", "date-in-order"),
     ("missing-padding-read", "refuse-missing-padding"),
@@ -107,7 +108,7 @@ CHOICES = (
     ("extra-padding-refused", "accept-extra-padding"),
     ("dates-to-fifteen-digits", "interoperable-dates"),
     ("structures-unbounded", "structure-bounds"),
-    ("lines-joined", None),
+    ("lines-joined", "lines-alone"),
     ("empty-written", "empty-refused"),
     ("default-length", None),
 )
@@ -122,6 +123,8 @@ CAN_FAIL = {
     ("display-string", "two lines display string"): ("lines-joined",),
     ("string", "two lines string"): ("lines-joined",),
 }
+# A choice met in a family of its own is that family's, and no row lists the family's cases.
+OWN_FAMILY = {"default-length": "choice-length-limit"}
 
 
 # Answers
@@ -168,8 +171,9 @@ def octets_answer(fmt: str, data: bytes, options: dict, alt=frozenset(), default
 
 
 def machine_answer(fmt: str, subject, options: dict):
-    count = count_octets(subject) if isinstance(subject, bytes) else len(subject)
-    broken = length_refusal(options, count)
+    if not machine.parser_made(options):
+        return ("options",)
+    broken = machine.length_broken(options, subject)
     if broken:
         return ("constraint", broken)
     if isinstance(subject, bytes):
@@ -239,6 +243,7 @@ class Suite:
     def __init__(self):
         self.families: list[lc.Family] = []
         self.rests: dict[str, list[str]] = {name: [] for name, _ in CHOICES}
+        self.imports_cases: list[dict] = []
 
     def family(self, name: str, about: str) -> list[dict]:
         family = lc.Family(name, about, [])
@@ -246,12 +251,12 @@ class Suite:
         return family.cases
 
     def rest(self, cid: str, *names: str) -> None:
-        if not cid.split(".", maxsplit=1)[0].startswith("choice-"):
-            for name in names:
-                if cid not in self.rests[name]:
-                    self.rests[name].append(cid)
+        family = cid.split(".", maxsplit=1)[0]
+        for name in names:
+            if OWN_FAMILY.get(name) != family and cid not in self.rests[name]:
+                self.rests[name].append(cid)
 
-    def read(self, cases, cid, fmt, text, options=None, oracle=None, rests=()) -> tuple:
+    def read(self, cases, cid, fmt, text, options=None, oracle=None, rests=(), lines=()) -> tuple:
         """A case of a text read as ``fmt``: its answer derived twice, and held to ``oracle``, a
         working group's test, where one is given."""
         options = options or {}
@@ -259,6 +264,8 @@ class Suite:
         if options:
             case["options"] = dict(options)
         if not builds(options):
+            if machine_answer(fmt, text, options) != ("options",):
+                raise SystemExit(f"{cid}: steps makes no parser of {options}, and machine does")
             case["refused"] = {"options": True}
             cases.append(case)
             return ("options",)
@@ -283,16 +290,23 @@ class Suite:
             case["refused"] = {"constraint": answer[1]}
         if oracle is not None:
             held(cid, oracle, answer, case.get("written"))
-        self.moves(cid, fmt, text, options, answer)
+        self.moves(cid, fmt, text, options, answer, lines)
         self.rest(cid, *rests)
         cases.append(case)
         return answer
 
-    def moves(self, cid, fmt, text, options, answer) -> None:
+    def moves(self, cid, fmt, text, options, answer, lines=()) -> None:
         """Gives the case to each choice whose reading the other way answers it otherwise."""
         of = octets_answer if isinstance(text, bytes) else read_answer
+        if len(lines) > 1:
+            # RFC 9651 section 4.2: "Parsers MAY fail when processing a field value spread
+            # across multiple field lines, when one of those lines does not parse as that field."
+            alone = [read_answer(fmt, line, options)[0] for line in lines]
+            other = ("refused", steps.ALT, 0) if set(alone) != {"accepted"} else answer
+            if other != answer:
+                self.rest(cid, "lines-joined")
         for name, switch in CHOICES:
-            if switch is None or switch == "empty-refused":
+            if switch is None or switch in ("empty-refused", "lines-alone"):
                 continue
             if of(fmt, text, options, frozenset({switch})) != answer:
                 self.rest(cid, name)
@@ -441,7 +455,9 @@ def working_group(w: Suite) -> None:
         if test.text is None:
             w.write(cases, cid, test.field_type, test.value, oracle=test)
         else:
-            w.read(cases, cid, test.field_type, test.text, oracle=test, rests=rests)
+            w.read(cases, cid, test.field_type, test.text, oracle=test, lines=test.lines)
+            if rests and not all(cid in w.rests[name] for name in rests):
+                raise SystemExit(f"{cid}: can fail, and rests on none of {rests} when computed")
 
 
 def rfc_examples(w: Suite) -> None:
@@ -476,15 +492,12 @@ def rfc_examples(w: Suite) -> None:
     for k, (fmt, text) in enumerate(examples, 1):
         w.read(cases, f"rfc-examples.{k}", fmt, text)
     # The examples of fields on two lines, joined as RFC 9110 section 5.3 joins them.
-    w.read(cases, "rfc-examples.lines.list", "list", ", ".join(["sugar, tea", "rum"]))
-    w.read(cases, "rfc-examples.lines.dictionary", "dictionary", ", ".join(["foo=1", "bar=2"]))
-    w.read(
-        cases,
-        "rfc-examples.lines.string",
-        "item",
-        ", ".join(['"foo', 'bar"']),
-        rests=("lines-joined",),
-    )
+    for name, fmt, lines in (
+        ("list", "list", ["sugar, tea", "rum"]),
+        ("dictionary", "dictionary", ["foo=1", "bar=2"]),
+        ("string", "item", ['"foo', 'bar"']),
+    ):
+        w.read(cases, f"rfc-examples.lines.{name}", fmt, ", ".join(lines), lines=lines)
 
 
 def each(w: Suite, cases: list, prefix: str, fmt: str, texts) -> None:
@@ -1211,6 +1224,9 @@ def display_strings(w: Suite) -> None:
         '%"\x01%ff"',
         '%"%ff\x01"',
         '%"%e2%82"',
+        '%"%G',
+        '%"%"',
+        '%"%x',
     ]
     in_contexts(
         w,
@@ -1412,6 +1428,7 @@ def imported(w: Suite) -> None:
         "@-999999999999999",
     ]
     each(w, cases, "imports.date", "item", counts)
+    w.imports_cases = cases
 
 
 def minimums(w: Suite) -> None:
@@ -1910,6 +1927,45 @@ def length_limit(w: Suite) -> None:
         wide,
         {"max_length": 4 * MAX_LENGTH},
     )
+    # The same keys with each value Boolean true, written bare, joined by "," and by ", ".
+    keys = [m.removesuffix("=1") for m in wide.split(", ")]
+    for name, joined in (("comma", ",".join(keys)), ("comma-space", ", ".join(keys))):
+        w.read(cases, f"choice-length-limit.least-dictionary.{name}.default", "dictionary", joined)
+        w.read(
+            cases,
+            f"choice-length-limit.least-dictionary.{name}.raised",
+            "dictionary",
+            joined,
+            {"max_length": 4 * MAX_LENGTH},
+        )
+    # A Byte Sequence that fills the greatest max_length, which ltr8-bytes' default of 16 MiB of
+    # octets holds many times over.
+    most = (CEILING - 2) // 4 * 4
+    filling = ":" + "TWFu" * (most // 4) + ":"
+    w.read(
+        cases, "choice-length-limit.byte-sequence.ceiling", "item", filling, {"max_length": CEILING}
+    )
+    w.read(cases, "choice-length-limit.byte-sequence.default", "item", filling)
+
+
+# Runs of digits longer than any length an import holds: of the Date, past ltr8-datetime's default
+# max_length of 64 and its greatest of 512; of an Integer and a Decimal, past ltr8-number's 128.
+RUNS = (64, 65, 128, 129, 512, 513, 600)
+
+
+def long_runs(w: Suite) -> None:
+    cases = w.imports_cases
+    for n in RUNS:
+        for sign in ("", "-"):
+            for name, digit in (("zeros", "0"), ("ones", "1")):
+                run = sign + digit * n
+                tag = f"{'negative' if sign else 'positive'}.{name}.{n}"
+                w.read(cases, f"imports.long-date.{tag}", "item", "@" + run)
+                w.read(cases, f"imports.long-integer.{tag}", "item", run)
+                w.read(cases, f"imports.long-whole.{tag}", "item", run + ".5")
+                w.read(cases, f"imports.long-fraction.{tag}", "item", sign + "1." + digit * n)
+        w.read(cases, f"imports.long-date.point.{n}", "item", "@" + "1" * n + ".5")
+        w.read(cases, f"imports.long-base64.{n}", "item", ":" + "A" * n + ":")
 
 
 MAKERS = (
@@ -1940,6 +1996,7 @@ MAKERS = (
     write_refusals,
     sampled,
     length_limit,
+    long_runs,
 )
 
 
@@ -2073,9 +2130,54 @@ WRITTEN_ANCHORS = [
 ]
 
 
+# Options and lengths, and the verdict stated for each by hand: "options" where no parser is
+# made, a constraint's name, or the first reason of a read.
+A_LOT = "a" * 32_768
+OPTION_ANCHORS = [
+    ("item", A_LOT, {}, "accepted"),
+    ("item", A_LOT + "a", {}, "max_length"),
+    ("item", A_LOT * 8, {"max_length": 262_144}, "accepted"),
+    ("item", A_LOT * 8 + "a", {"max_length": 262_144}, "max_length"),
+    ("item", "a", {"max_length": 262_144}, "accepted"),
+    ("item", "a", {"max_length": 262_145}, "options"),
+    ("item", "a", {"max_length": 1}, "accepted"),
+    ("item", "a", {"max_length": 0}, "options"),
+    ("item", "a", {"max_length": -1}, "options"),
+    ("item", "a", {"min_length": -1}, "options"),
+    ("list", "", {"min_length": 0}, "accepted"),
+    ("item", "abcde", {"min_length": 5, "max_length": 5}, "accepted"),
+    ("item", "abcd", {"min_length": 5, "max_length": 5}, "min_length"),
+    ("item", "abcdef", {"min_length": 5, "max_length": 5}, "max_length"),
+    ("item", "a", {"min_length": 6, "max_length": 5}, "options"),
+    ("item", "a", {"min_length": 32_768}, "min_length"),
+    ("item", "a", {"min_length": 32_769}, "options"),
+    ("item", "abc", {"min_length": 4}, "min_length"),
+    ("item", "a,", {"min_length": 2}, "TRAILING_TEXT"),
+    ("item", "\U0001f600" * 5, {"max_length": 5}, "NOT_ASCII"),
+    ("item", "\U0001f600" * 6, {"max_length": 5}, "max_length"),
+    ("item", "\ud800" * 5, {"max_length": 5}, "NOT_ASCII"),
+    ("item", "\ud800" * 6, {"max_length": 5}, "max_length"),
+    ("item", b"\xe2\x82" * 5, {"max_length": 5}, "NOT_ASCII"),
+    ("item", b"\xe2\x82" * 6, {"max_length": 5}, "max_length"),
+    ("item", b"\xed\xa0\x80", {"max_length": 2}, "max_length"),
+    ("item", b"\xed\xa0\x80", {"max_length": 3}, "NOT_ASCII"),
+    ("item", b"\xf0\x9f\x98" * 3, {"max_length": 3}, "NOT_ASCII"),
+    ("item", b"\xf0\x9f\x98" * 3, {"max_length": 2}, "max_length"),
+    ("item", b"\xc0\xaf", {"max_length": 1}, "max_length"),
+    ("item", b"a\x80\xbf", {"min_length": 3, "max_length": 3}, "NOT_ASCII"),
+]
+
+
 def anchors() -> None:
     """Stops the writer unless each anchor is what both derivations answer: run before any
     family is made."""
+    for fmt, subject, options, stated in OPTION_ANCHORS:
+        of = octets_answer if isinstance(subject, bytes) else read_answer
+        one = ("options",) if not builds(options) else of(fmt, subject, options)
+        for name, got in (("steps", one), ("machine", machine_answer(fmt, subject, options))):
+            verdict = got[1] if got[0] in ("refused", "constraint") else got[0]
+            if verdict != stated:
+                raise SystemExit(f"the anchor of {options}: {name} answers {got[:2]}, not {stated}")
     for fmt, text, stated in ANCHORS:
         for name, got in (
             ("steps", first(steps.read, fmt, text)),
@@ -2134,6 +2236,9 @@ def classes(family: lc.Family) -> set[tuple]:
             found.add(("context", fmt, re.sub(r"[-0-9.@]+", "N", text, count=1)))
         if name == "display-strings":
             found.update(("escaped", e) for e in re.findall(r"%([0-9a-f]{2})", text))
+        if name == "imports":
+            longest = max(map(len, re.findall(r"[0-9]+", text)), default=0)
+            found.add(("run", text.startswith("@"), longest))
     return found
 
 
@@ -2275,6 +2380,7 @@ def needed() -> dict[str, set[tuple]]:
             "BYTE_SEQUENCE_LENGTH",
         )
     }
+    out["imports"] = {("run", date, n) for date in (True, False) for n in RUNS}
     out["no-utf8"] = {("octets", f, "NOT_ASCII") for f in FORMATS}
     out["writes"] = {("kind", k) for k in BARE_KINDS} | {("verdict", f, "written") for f in FORMATS}
     out["write-refusals"] = {("verdict", f, r) for f in FORMATS for r in WRITE_REASONS}
@@ -2297,7 +2403,6 @@ def needed() -> dict[str, set[tuple]]:
         "parameters",
         "empty-fields",
         "first-fault",
-        "imports",
         "minimums",
         "sampled",
         *WG_FAMILIES,

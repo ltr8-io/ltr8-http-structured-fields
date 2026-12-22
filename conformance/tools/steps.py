@@ -27,6 +27,7 @@ KEY_FIRST = LCALPHA + "*"
 KEY_CHARS = LCALPHA + DIGIT + "_-.*"
 BASE64 = ALPHA + DIGIT + "+/"
 LOWER_HEX = DIGIT + "abcdef"
+SEXTET = {c: k for k, c in enumerate(BASE64)}
 INTEGER_MAX = 999_999_999_999_999
 # The RFC's minimums, which a reading the other way of "no bound" holds the text to.
 MINIMUMS = {
@@ -343,7 +344,7 @@ class Reader:
         while k < count:
             for place, char in enumerate(content[k : k + 4]):
                 if char != "=":
-                    sextets.append(BASE64.index(char))
+                    sextets.append(SEXTET[char])
                     continue
                 # A "=" may stand third or fourth in a quantum, and the third only before a
                 # fourth or the end; after the padding nothing may follow.
@@ -427,6 +428,8 @@ class Reader:
                 percent = self.i - 1
                 hexadecimal = self.s[self.i : self.i + 2]
                 if len(hexadecimal) < 2 or any(c not in LOWER_HEX for c in hexadecimal):
+                    if "two-first" in self.alt and len(hexadecimal) < 2:
+                        self.fail("DISPLAY_STRING_ESCAPE", self.n)
                     if "escape-at-escape" in self.alt:
                         self.fail("DISPLAY_STRING_ESCAPE", percent)
                     bad = [k for k, c in enumerate(hexadecimal) if c not in LOWER_HEX]
@@ -475,6 +478,7 @@ def decode(sextets: list[int]) -> bytes:
         if held >= 8:
             held -= 8
             out.append((bits >> held) & 0xFF)
+            bits &= (1 << held) - 1
     return bytes(out)
 
 

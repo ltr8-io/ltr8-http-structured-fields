@@ -382,3 +382,50 @@ def rounded_decimal(v: str) -> str | None:
         return "0.0"
     text = format(d, "f").rstrip("0")
     return text + "0" if text.endswith(".") else text
+
+
+# The options and the lengths: a parser made, and a text's length judged, apart from the reading.
+
+DEFAULT_MOST = 1 << 15
+GREATEST_MOST = 1 << 18
+WELL_FORMED = re.compile(
+    rb"[\x00-\x7f]|[\xc2-\xdf][\x80-\xbf]|\xe0[\xa0-\xbf][\x80-\xbf]"
+    rb"|[\xe1-\xec\xee\xef][\x80-\xbf]{2}|\xed[\x80-\x9f][\x80-\xbf]"
+    rb"|\xf0[\x90-\xbf][\x80-\xbf]{2}|[\xf1-\xf3][\x80-\xbf]{3}|\xf4[\x80-\x8f][\x80-\xbf]{2}"
+)
+# The longest start of a well-formed sequence that is not the whole of one: a maximal subpart.
+CUT_SHORT = re.compile(
+    rb"\xe0[\xa0-\xbf]|[\xe1-\xec\xee\xef][\x80-\xbf]|\xed[\x80-\x9f]"
+    rb"|\xf0[\x90-\xbf][\x80-\xbf]?|[\xf1-\xf3][\x80-\xbf]{1,2}|\xf4[\x80-\x8f][\x80-\xbf]?"
+)
+
+
+def parser_made(options: dict) -> bool:
+    """Whether options make a parser: a ``max_length`` from 1 to the greatest, and a
+    ``min_length`` from 0 to the ``max_length`` in force."""
+    most = options.get("max_length", DEFAULT_MOST)
+    least = options.get("min_length", 0)
+    return most in range(1, GREATEST_MOST + 1) and least in range(most + 1)
+
+
+def code_points_of(subject: str | bytes) -> int:
+    """A text's code points, counted from its UTF-32; of octets, each well-formed character and each
+    maximal subpart of an ill-formed sequence one (the Unicode Standard, section 3.9)."""
+    if isinstance(subject, str):
+        return len(subject.encode("utf-32-le", "surrogatepass")) // 4
+    count = at = 0
+    while at < len(subject):
+        m = WELL_FORMED.match(subject, at) or CUT_SHORT.match(subject, at)
+        at = m.end() if m else at + 1
+        count += 1
+    return count
+
+
+def length_broken(options: dict, subject: str | bytes) -> str | None:
+    """The length option a text breaks, judged before it is read, or None."""
+    count = code_points_of(subject)
+    if "min_length" in options and count < options["min_length"]:
+        return "min_length"
+    if count > options.get("max_length", DEFAULT_MOST):
+        return "max_length"
+    return None

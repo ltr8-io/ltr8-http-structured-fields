@@ -495,6 +495,9 @@
 {"id": "display-strings.forms.item.16", "format": "item", "input": "%\"\u0001%ff\"", "refused": {"reason": "DISPLAY_STRING_CHARACTER", "index": 2}},
 {"id": "display-strings.forms.item.17", "format": "item", "input": "%\"%ff\u0001\"", "refused": {"reason": "DISPLAY_STRING_CHARACTER", "index": 5}},
 {"id": "display-strings.forms.item.18", "format": "item", "input": "%\"%e2%82\"", "refused": {"reason": "DISPLAY_STRING_UTF8", "index": 2}},
+{"id": "display-strings.forms.item.19", "format": "item", "input": "%\"%G", "refused": {"reason": "DISPLAY_STRING_ESCAPE", "index": 3}},
+{"id": "display-strings.forms.item.20", "format": "item", "input": "%\"%\"", "refused": {"reason": "DISPLAY_STRING_ESCAPE", "index": 3}},
+{"id": "display-strings.forms.item.21", "format": "item", "input": "%\"%x", "refused": {"reason": "DISPLAY_STRING_ESCAPE", "index": 3}},
 {"id": "display-strings.forms.list.1", "format": "list", "input": "%, z", "refused": {"reason": "DISPLAY_STRING_QUOTE", "index": 1}},
 {"id": "display-strings.forms.list.2", "format": "list", "input": "%\", z", "refused": {"reason": "DISPLAY_STRING_UNCLOSED", "index": 5}},
 {"id": "display-strings.forms.list.3", "format": "list", "input": "%x, z", "refused": {"reason": "DISPLAY_STRING_QUOTE", "index": 1}},
@@ -512,5 +515,8 @@
 {"id": "display-strings.forms.list.15", "format": "list", "input": "%\"%ff%G0\", z", "refused": {"reason": "DISPLAY_STRING_ESCAPE", "index": 6}},
 {"id": "display-strings.forms.list.16", "format": "list", "input": "%\"\u0001%ff\", z", "refused": {"reason": "DISPLAY_STRING_CHARACTER", "index": 2}},
 {"id": "display-strings.forms.list.17", "format": "list", "input": "%\"%ff\u0001\", z", "refused": {"reason": "DISPLAY_STRING_CHARACTER", "index": 5}},
-{"id": "display-strings.forms.list.18", "format": "list", "input": "%\"%e2%82\", z", "refused": {"reason": "DISPLAY_STRING_UTF8", "index": 2}}
+{"id": "display-strings.forms.list.18", "format": "list", "input": "%\"%e2%82\", z", "refused": {"reason": "DISPLAY_STRING_UTF8", "index": 2}},
+{"id": "display-strings.forms.list.19", "format": "list", "input": "%\"%G, z", "refused": {"reason": "DISPLAY_STRING_ESCAPE", "index": 3}},
+{"id": "display-strings.forms.list.20", "format": "list", "input": "%\"%\", z", "refused": {"reason": "DISPLAY_STRING_ESCAPE", "index": 3}},
+{"id": "display-strings.forms.list.21", "format": "list", "input": "%\"%x, z", "refused": {"reason": "DISPLAY_STRING_ESCAPE", "index": 3}}
 ]}

@@ -55,6 +55,7 @@ class Test:
     name: str
     field_type: str
     text: str | None  # the lines joined; None for a test of serialisation
+    lines: tuple[str, ...]  # the lines, as the test gives them
     value: object  # this suite's value, or None where the test must fail to be read
     must_fail: bool
     can_fail: bool
@@ -140,6 +141,7 @@ def tests() -> list[Test]:
                         name=record["name"],
                         field_type=record["header_type"],
                         text=", ".join(raw) if raw is not None else None,
+                        lines=tuple(raw or ()),
                         value=(
                             value(record["header_type"], record["expected"])
                             if "expected" in record
