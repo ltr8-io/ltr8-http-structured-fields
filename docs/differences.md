@@ -9,7 +9,9 @@ No difference is listed. No port exists.
 ## Capability declarations
 
 A port declares each capability of the suite it lacks, and its reader skips exactly the cases a
-declaration marks. The suite's README lists the capabilities once it is written.
+declaration marks. The suite's README lists them under The capabilities: `octets`,
+`lone_surrogates`, and each reason of the writer, `KEY`, `INTEGER_RANGE`, `DECIMAL_RANGE`,
+`STRING_CHARACTER`, `TOKEN`, `DATE_RANGE` and `DISPLAY_STRING_SCALAR`. No port declares any yet.
 
 | Port | Declares it lacks |
 | --- | --- |

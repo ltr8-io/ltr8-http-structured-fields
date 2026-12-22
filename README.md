@@ -18,8 +18,8 @@ libraries is published at https://ltr8.io.
 
 The project is new. It has this hub, and no port and no release. Which languages it has, in what
 order, and its first version await the owner, and so does each port's repository. The open
-decisions are an issue here. The conformance suite is not written: its README says what it is held
-to.
+decisions are an issue here. The conformance suite's first corpus is proposed: its README says
+what it is held to.
 
 The library is to import what other ltr8 libraries read, and not read it again: a number from
 ltr8-number, a count of seconds from ltr8-datetime and base64 from ltr8-bytes, and a text's length
@@ -52,7 +52,8 @@ No version is set. The first is the owner's to name, when the ports are ready.
 ## Conformance
 
 The conformance suite is kept here, under [`conformance/`](conformance/README.md). It is what "the
-ports agree" means. It is not written yet: its README says what it is held to.
+ports agree" means. Its first corpus is proposed, and awaits the owner: its README says what it is
+held to.
 
 ## No port is the reference
 

@@ -666,10 +666,10 @@ make it, stop the writer where one is missing.
 Python 3.11 or later, and nothing outside its standard library. From `../tools/`:
 
 ```bash
-python3 write_cases.py           # writes the families, and removes a file it does not write
-python3 write_cases.py --check   # writes nothing; exits 1 where a file differs, is missing or is stray
-python3 check.py                 # the contract, the shapes, the tables, the digests and the choices
-python3 ltr8cases.py plant --kind answer --out /tmp/planted && python3 check.py --cases /tmp/planted
+python3 write_cases.py          # writes the families, and removes a file it does not write
+python3 write_cases.py --check  # writes nothing; exits 1 on a file differing, missing or stray
+python3 check.py                # the contract, the shapes, the tables, the digests, the choices
+python3 ltr8cases.py plant --kind answer --out DIR && python3 check.py --cases DIR
 ruff check --config ruff.toml . && ruff format --config ruff.toml --check .
 ```
 

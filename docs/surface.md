@@ -125,9 +125,53 @@ the names below.
 | The Python import | `ltr8.http_structured_fields` | proposed: the name after `ltr8-` with its hyphens as underscores, as `ltr8.unicode_units` |
 | The Go package | `structured` | proposed: one word, as `units` and `identifier` are of their modules |
 
+## What the first corpus proposes
+
+Proposed, and awaiting the owner: the first corpus (`conformance/cases/README.md`) states these as
+cases, so that a ruling the other way names the cases it changes. Its section The choices lists
+each reading that RFC 9651, the family's rules and the rulings leave open, with the cases on it.
+
+- **Three formats**, `list`, `dictionary` and `item`, each read from a text, or from octets as a
+  capability, and each written. The caller joins a field's lines with `, ` before the read.
+- **The values**: a bare item as a one-key object of its type, an Integer and a Date as their
+  decimal digits in a string, a Decimal as its digits in the shortest form, a Byte Sequence as
+  base16; an ordered map as an array of key and value, a key given again keeping its first place.
+- **Twenty-seven reasons of a read**, each naming the type whose step refused, with an index by
+  the family's rule; and seven of the writer, with none. A character beyond ASCII is refused first,
+  at its index, as section 4.2's first step.
+- **The imports' maps**: ltr8-number's `CHARACTER` and `END`, ltr8-datetime's `DIGIT` and
+  ltr8-bytes' `LENGTH`, `PADDING` and `TRAILING`, each onto this library's reason and index.
+- **Two options**, `max_length`, 32,768 code points by default and 262,144 at most, and
+  `min_length`, each a constraint on the text judged first. No limit.
+
+The draft in Java (ltr8-io/ltr8-http-java#28) has the same 27 reasons of a read, and parts from
+the corpus in these places:
+
+- It points an unclosed String, Byte Sequence, Display String or Inner List at its opening, and a
+  trailing comma at the comma. The corpus points each at the end of the text, where the family's
+  rule puts a refusal where more was wanted.
+- It points `BYTE_SEQUENCE_LENGTH` at the last character before any padding, and the corpus at the
+  content's first character (a choice). It refuses `:TWFuT=:` for `BYTE_SEQUENCE_LENGTH`, and the
+  corpus, reading as ltr8-bytes reads, for `BYTE_SEQUENCE_PADDING` at the `=`.
+- It points `BYTE_SEQUENCE_PADDING` at the first `=`, and the corpus at the character ltr8-bytes
+  refuses: the working group's `extra padding`, `:aGVsbG8==:`, at 9 and not 8.
+- It points `STRING_ESCAPE` at the `\` and `DISPLAY_STRING_ESCAPE` at the `%`, and the corpus at
+  the first character after it that is not admitted, or the end (a choice).
+- It reads a Date's Decimal before refusing it, so that `@1.1234` is `DECIMAL_FRACTION_DIGITS`,
+  where the corpus refuses the point as `DATE_DECIMAL` (a choice).
+- Its writer's reason for a lone surrogate is `DISPLAY_STRING_SURROGATE`, where the corpus
+  proposes `DISPLAY_STRING_SCALAR`.
+
 ## The questions
 
-None is fixed. Each joins this table with its name in each port when the suite states it.
+None is fixed. Each joins this table with its name in each port when the first port names it. The
+corpus asks these:
 
 | Question | Java | TypeScript | Python | Go | Rust |
 | -------- | ---- | ---------- | ------ | -- | ---- |
+| Read a List from a text | | | | | |
+| Read a Dictionary from a text | | | | | |
+| Read an Item from a text | | | | | |
+| Read any of them from octets, a capability | | | | | |
+| Make a parser with `max_length` and `min_length` | | | | | |
+| Write a List, a Dictionary or an Item | | | | | |
