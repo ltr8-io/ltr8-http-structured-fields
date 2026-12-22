@@ -370,8 +370,9 @@ Inner List; a `dictionary` value is an array of `{"key": TEXT, "value": MEMBER}`
 Integer beyond 15 digits, and the contract holds no integer beyond 2^53 - 1.
 
 An ordered map holds a key once. A key given again in the text keeps its first place and takes the
-later value: `a=1, b=2, a=3` is `[a: 3, b: 2]`, as section 4.2.2 sets the key's value "overwriting
-any existing value for that key". A port compares the order too.
+later value: `a=1, b=2, a=3` is `[a: 3, b: 2]`. Section 4.2.2: "If dictionary already contains a
+key this_key (comparing character for character), overwrite its value with member." Parameters are
+read the same way (section 4.2.3.2). A port compares the order too.
 
 A value read always holds a Decimal of at most three places. A value written may hold more, and is
 written rounded (section 4.1.5): "If input_decimal has more than three significant digits to the
