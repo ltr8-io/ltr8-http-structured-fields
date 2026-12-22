@@ -59,7 +59,7 @@ of it is released.
 | An Integer's and a Decimal's grammar: leading zeros read, no exponent | ltr8-number | `allow_leading_zeros` and `refuse_exponent`, switches of its grammar | ltr8-io/ltr8-number#71 | the hub's cases merged; the ports being written |
 | The bounds on their digits: 15, or 12 and 3 | ltr8-number | `max_integer_digits`, `max_decimal_integer_digits` and `max_fraction_digits`, bounds of its grammar, refused as syntax, `CHARACTER` at the first character past a bound, and in `scan` too | ltr8-io/ltr8-number#72 | ruled on that issue; not yet written |
 | An Integer's and a Decimal's value | ltr8-number | nothing: its read of an `int64` and of a decimal, as they are | ltr8-io/ltr8-number#72, point 6 | ruled on that issue |
-| A Decimal's text, rounded to three places | ltr8-number | a writer of an exact decimal to a number of places, `half_even` among its roundings, refusing past `max_integer_digits` as a constraint | ltr8-io/ltr8-number#72, points 7 to 10 | ruled on that issue; not yet written |
+| A Decimal's text, rounded to three places | ltr8-number | a writer of an exact decimal to a number of places, its option `rounding` set to `half_even`, refusing past `max_integer_digits` as a constraint | ltr8-io/ltr8-number#72, points 7 to 10 | ruled on that issue; not yet written |
 | A Date's count of seconds | ltr8-datetime | a reader of seconds from the epoch, which answers the text, the count as the host's integer, and the host's own type for an instant | ltr8-io/ltr8-datetime#58 | the hub's cases merged; the Java being written |
 | The bound on a Date's digits | ltr8-datetime | a bound on the count's digits as written, an option unset unless given | ltr8-io/ltr8-datetime#58 | ruled on that issue; its name, its range and its refusal not ruled |
 | A Byte Sequence's base64, read | ltr8-bytes | `allow_missing_padding`, off unless set; and in the Java, a reason and an index for every refusal | ltr8-io/ltr8-bytes#55 and #54 | the hub's cases merged; the Java's merged on its `main`; #55 open, its option and each of its points proposed and awaiting the owner |
@@ -104,7 +104,9 @@ Proposed, and awaiting the owner: what RFC 9651 alone defines.
   reads the text again.
 - The Integer's range on a write (section 4.1.4), and a value's other checks before it is written.
 
-Once the imports are released, the library keeps no count of digits of its own.
+Once the imports are released, every bound on digits is an imported reader's. The library finds
+a run and cuts what it hands, as The imports of the cases README states, and decides no answer by
+a count of its own.
 
 ## The names
 
@@ -157,7 +159,7 @@ each reading that RFC 9651, the family's rules and the rulings leave open, with 
 
 **The default length: the facts, not decided.** RFC 9651 section 3.2: "Parsers MUST support
 Dictionaries containing at least 1024 key/value pairs and keys with at least 64 characters."
-Appendix A.1: "Implementations are allowed to limit the size of different structures, subject to
+Appendix B: "Implementations are allowed to limit the size of different structures, subject to
 the minimums defined for each type." No least size of a whole field is set. Read together, the
 least such Dictionary is 66,559 characters with `,` between members, 67,582 as written with `, `,
 and 69,630 as `key=1`: the proposed default of 32,768 refuses all three, and the ceiling of 262,144

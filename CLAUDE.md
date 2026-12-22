@@ -45,8 +45,9 @@ Until it is ruled, what is written of it here and in `docs/` is a proposal and s
   "\"ltr8-datetime: a digit bound for the Date.\" agree.. don't put a dependency on ltr8-number
   though." So ltr8-datetime bounds a count's digits itself, and does not depend on ltr8-number.
   This library imports the Date's bound from ltr8-datetime, as it imports the Integer's and the
-  Decimal's from ltr8-number (ltr8-io/ltr8-number#72), and keeps no count of digits of its own once
-  those are released.
+  Decimal's from ltr8-number (ltr8-io/ltr8-number#72). Once those are released, every bound on
+  digits is the imported readers': the library finds a run and cuts what it hands, the Date's sign
+  and at most sixteen digits, and decides no answer by a count of its own.
 - **This hub, and its suite.** The owner, 2026-12-22: "create a hub project for
   ltr8-http-structured-fields  and have it start on the corpus."
 

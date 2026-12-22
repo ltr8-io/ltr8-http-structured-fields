@@ -516,7 +516,7 @@ after the run is this library's `DATE_DECIMAL`. No other refusal is met: the ran
   content's place in the text.
 - Its length: `max_length` counts octets, 16 MiB unless set. RFC 9651's least Byte Sequence,
   16,384 octets, is 21,850 characters written, and the longest text this library reads, 262,144
-  characters, holds at most 196,605 octets: neither reaches it
+  characters, holds at most 196,606 octets: neither reaches it
   (`choice-length-limit.byte-sequence.*`).
 
 Its `LENGTH`, with no index, is `BYTE_SEQUENCE_LENGTH` at the content's first character; `PADDING`
@@ -528,8 +528,9 @@ ltr8-io/ltr8-bytes#55 is not ruled in its points: the rows of The choices that r
 it.
 
 A Decimal written is held to ltr8-number's writer of an exact decimal to places, with
-`max_fraction_digits` 3, `min_fraction_digits` 1, `half_even` and `max_integer_digits` 12
-(ltr8-io/ltr8-number#72): its refusal for `max_integer_digits` is `DECIMAL_RANGE`.
+`max_fraction_digits` 3, `min_fraction_digits` 1, `rounding` `half_even` and
+`max_integer_digits` 12 (ltr8-io/ltr8-number#72): its refusal for `max_integer_digits` is
+`DECIMAL_RANGE`.
 
 ## The options
 
@@ -559,7 +560,7 @@ the least and one past, and each read under the default:
 | A Date | "Parsers MUST support Dates whose values include all days in years 1 to 9999 (i.e., -62,135,596,800 to 253,402,214,400 delta seconds from 1970-01-01T00:00:00Z)." (3.3.7) |
 
 **The default length: the facts.** RFC 9651 section 3.2: "Parsers MUST support Dictionaries
-containing at least 1024 key/value pairs and keys with at least 64 characters." Its Appendix A.1:
+containing at least 1024 key/value pairs and keys with at least 64 characters." Its Appendix B:
 "Implementations are allowed to limit the size of different structures, subject to the minimums
 defined for each type." Its section 6: "Most HTTP implementations limit the sizes of individual
 fields as well as the overall header or trailer section size to mitigate such attacks." It sets no

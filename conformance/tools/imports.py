@@ -154,8 +154,8 @@ def canonical(d: Decimal) -> str:
 
 def decimal_text(value: str) -> str | None:
     """ltr8-number's writer of an exact decimal, ``max_fraction_digits`` 3,
-    ``min_fraction_digits`` 1, ``half_even`` and ``max_integer_digits`` 12; None where it refuses
-    for ``max_integer_digits``."""
+    ``min_fraction_digits`` 1, ``rounding`` ``half_even`` and ``max_integer_digits`` 12; None
+    where it refuses for ``max_integer_digits``."""
     negative = value.startswith("-")
     whole, fraction = value.lstrip("-").split(".")
     digits = whole + fraction
