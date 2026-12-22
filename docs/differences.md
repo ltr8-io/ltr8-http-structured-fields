@@ -35,8 +35,8 @@ None.
   refusal's index is ASCII: one beyond it is refused first, `NOT_ASCII`. Over a range, the
   characters before its start are the caller's, of any kind, and count in UTF-16 units: U+1F600,
   `1` and `,`, a `CharSequence` of four units read as a List over `[2, 4)`, is refused
-  `TRAILING_COMMA` at 4 by the Java, where its count in code points is 3. Its reader converts, and the index less the range's start
-  is the count of code points in every case.
+  `TRAILING_COMMA` at 4 by the Java, where its count in code points is 3. Its reader converts,
+  and the index less the range's start is the count of code points in every case.
 - **A value is judged as it is made.** The Java refuses a value RFC 9651 section 4.1 could not
   write when the caller makes it, with `StructuredFieldValueException` and one of the writer's
   seven reasons, so that a value that exists can always be written; its `toString()` is the text.
@@ -47,5 +47,8 @@ None.
   Java's `SfDecimal` rounds it when it is made, to three places, half to even, by ltr8-number's
   writer of a decimal to places, and holds the number that writer wrote: `1.50` makes `1.5`,
   `2.0005` makes `2.0`. The text written is the same, and two Decimals are equal where they are
-  written alike. `DECIMAL_RANGE` is judged once it is rounded, as section 4.1.5 judges it. The
-  Java's choice under point 9 of the first issue, awaiting the owner.
+  written alike. `DECIMAL_RANGE` is judged once it is rounded, as section 4.1.5 judges it. It
+  parts from point 9 of the first issue, which proposes holding what was read and rounding when
+  written. The Java's writer chose it so that making a Decimal takes the writer's own time and no
+  more: stripping a vast value's zeros is quadratic on Java 21. A caller that needs the value it
+  gave keeps it itself. It awaits the owner.

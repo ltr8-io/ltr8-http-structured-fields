@@ -213,6 +213,7 @@ owner:
 
 The Java's values, under point 9 of the first issue and awaiting the owner: `SfList`,
 `SfDictionary`, `SfItem`, `InnerList` and `Parameters`; and the bare items `SfInteger` over a
-`long`, `SfDecimal` over a `BigDecimal` rounded as it is made, `SfString`, `SfToken` and
-`SfDisplayString` over a `String`, `SfByteSequence` over octets, `SfBoolean`, and `SfDate` over an
-`Instant`. `docs/differences.md` says what the Java counts and chose.
+`long`, `SfDecimal` over a `BigDecimal` rounded as it is made, where point 9 proposes rounding
+when written, `SfString`, `SfToken` and `SfDisplayString` over a `String`, `SfByteSequence` over
+octets, `SfBoolean`, and `SfDate` over an `Instant`. `docs/differences.md` says what the Java
+counts and chose.
