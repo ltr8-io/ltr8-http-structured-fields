@@ -51,4 +51,6 @@ None.
   parts from point 9 of the first issue, which proposes holding what was read and rounding when
   written. The Java's writer chose it so that making a Decimal takes the writer's own time and no
   more: stripping a vast value's zeros is quadratic on Java 21. A caller that needs the value it
-  gave keeps it itself. It awaits the owner.
+  gave keeps it itself. It awaits the owner. Whether ltr8-number's writer rounds a value of more
+  places, refuses it, or leaves it to the caller is raised at that hub as a design issue,
+  ltr8-io/ltr8-number#78, and point 9 waits on it. Until then the Java stays as it is.
