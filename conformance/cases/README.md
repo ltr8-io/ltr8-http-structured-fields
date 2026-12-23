@@ -1,6 +1,6 @@
 # The conformance suite
 
-This directory is the conformance suite of ltr8-http-structured-fields: cases of texts and
+This directory is the conformance suite of ltr8-http-structuredfields: cases of texts and
 answers, in JSON, that every port must answer as stated. Each port is to have one test, its reader,
 that reads every file here and checks every case against the library. This README is everything a
 reader's author needs. Its first sections are the contract every ltr8 hub's suite shares, held byte

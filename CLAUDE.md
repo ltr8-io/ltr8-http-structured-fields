@@ -1,6 +1,6 @@
-# ltr8-http-structured-fields — the project hub
+# ltr8-http-structuredfields — the project hub
 
-This repository is the hub of ltr8-http-structured-fields, to be one library in several languages
+This repository is the hub of ltr8-http-structuredfields, to be one library in several languages
 for the Structured Field Values of RFC 9651. It holds what the ports share and none of them owns,
 and the project is managed from here: its issues, its conformance suite and its versions, for every
 port. `README.md` is the account anyone arriving from a port reads, and its table is the record of
@@ -38,8 +38,12 @@ of it here and in `docs/` is a proposal and says so.
   ltr8-http (ltr8-io/ltr8-http-java#28): "I agree it shouldn't. It re-implements various
   mini-parsers that could be imported from other ltr8-* and it is large enough to be its own
   project."
-- **The name.** The owner, 2026-12-22: "\"ltr8-http-structured-fields\" agree.. any length
-  restrictions on library names like maven central/pypi/etc?" No registry's length rule is reached.
+- **The name.** The project was created on 2026-12-22 as ltr8-http-structured-fields, on the
+  owner's words: "\"ltr8-http-structured-fields\" agree.. any length restrictions on library names
+  like maven central/pypi/etc?" It was renamed on 2026-12-23, on the owner's word: "close
+  ltr8-http-java#28 and rename to ltr8-http-structuredfields". GitHub redirects the old names of
+  the hub and of the Java port's repository. The Java's module and package,
+  `io.ltr8.http.structuredfields`, are unchanged. No registry's length rule is reached.
 - **The imports.** The owner, 2026-12-22: "In terms of the imports vs building your own.
   ltr8-number should have an option for accepting leading zeros.  and datetime should have a epoch
   seconds reader.  So its also a question of providing lenient options to parsers." So the library
@@ -53,9 +57,10 @@ of it here and in `docs/` is a proposal and says so.
   Decimal's from ltr8-number (ltr8-io/ltr8-number#72). Once those are released, every bound on
   digits is the imported readers': the library finds a run and cuts what it hands, the Date's sign
   and at most sixteen digits, and decides no answer by a count of its own.
-- **This hub, and its suite.** The owner, 2026-12-22: "create a hub project for
-  ltr8-http-structured-fields  and have it start on the corpus."
-- **The Java port's repository.** The owner, 2026-12-22: "create the
+- **This hub, and its suite.** The owner, 2026-12-22, when the project was
+  ltr8-http-structured-fields: "create a hub project for ltr8-http-structured-fields  and have it
+  start on the corpus."
+- **The Java port's repository.** The owner, 2026-12-22, under the name of then: "create the
   ltr8-io/ltr8-http-structured-fields-java. repo." So a Java port's repository exists. The words
   decide nothing else: not the other languages, nor any other point of the first issue.
 
@@ -67,18 +72,18 @@ reading, and claims no more than the words.
 Each is its own repository, with its own `CLAUDE.md`, build, history and release steps. Its
 issues are here. The Java has its first implementation on its `main`, not released.
 Each other port's repository waits for the owner's word, and so do the other languages and their
-order. A port's repository is `ltr8-io/ltr8-http-structured-fields-<language>`, and its row joins
+order. A port's repository is `ltr8-io/ltr8-http-structuredfields-<language>`, and its row joins
 this table when it is made.
 
 | Port | Directory | Repository | Package |
 | ---- | --------- | ---------- | ------- |
-| Java | `../../java/ltr8-http-structured-fields-java` | `ltr8-io/ltr8-http-structured-fields-java` | `io.ltr8:ltr8-http-structured-fields`, Maven Central; module and package `io.ltr8.http.structuredfields`; nothing published |
+| Java | `../../java/ltr8-http-structuredfields-java` | `ltr8-io/ltr8-http-structuredfields-java` | `io.ltr8:ltr8-http-structuredfields`, Maven Central; module and package `io.ltr8.http.structuredfields`; nothing published |
 
 ## On this machine
 
-The clones are sorted by kind, under one directory. This hub is `hubs/ltr8-http-structured-fields`
-there, and a port is `<language>/ltr8-http-structured-fields-<language>`: from this directory,
-`../../java/ltr8-http-structured-fields-java`. The other hubs are `../<hub>`, and their ports
+The clones are sorted by kind, under one directory. This hub is `hubs/ltr8-http-structuredfields`
+there, and a port is `<language>/ltr8-http-structuredfields-<language>`: from this directory,
+`../../java/ltr8-http-structuredfields-java`. The other hubs are `../<hub>`, and their ports
 `../../<language>/<hub>-<language>`. The standards repository, which manages the projects'
 consistency, is `../../ltr8-io-standards`. A brief gives a worker or an assessor the absolute
 directory of the port and of this hub.
@@ -177,7 +182,7 @@ These are the family's, and bind every port of this project.
 
 - Issues live here only. Issues are switched off on every port's repository; a report about any
   port, or about the project, is filed at
-  https://github.com/ltr8-io/ltr8-http-structured-fields/issues.
+  https://github.com/ltr8-io/ltr8-http-structuredfields/issues.
 - An issue is labelled with the ports it affects, and links the pull request that fixes it in
   each. The labels, each with its description on GitHub:
 
@@ -202,7 +207,7 @@ These are the family's, and bind every port of this project.
   labelled with that port and sits in no milestone; it closes when that port releases the patch.
 - An issue of code that names ports is closed when its fix is released in every port it names,
   not when a pull request merges: a consumer has the fix only once it is published. A port's
-  commits and pull request name the issue as `Refs ltr8-io/ltr8-http-structured-fields#N`, never
+  commits and pull request name the issue as `Refs ltr8-io/ltr8-http-structuredfields#N`, never
   with a closing keyword (`Closes`, `Fixes`), which would close it at the merge.
 - An issue of documentation or configuration is closed as soon as its change is done: on `main`
   in every repository it names, whatever its labels. A README, another document, a setting of a
@@ -276,7 +281,7 @@ gh issue list                           # the outstanding work
 git branch -r --merged origin/main      # in a repository: branches a closed issue leaves to delete
 # the shared tools and the contract are the standards repository's copy
 LTR8_HUBS=.. python3 ../../ltr8-io-standards/conformance/tools/sync.py \
-    --check ltr8-http-structured-fields
+    --check ltr8-http-structuredfields
 ```
 
 The suite's commands, from `conformance/tools/`:

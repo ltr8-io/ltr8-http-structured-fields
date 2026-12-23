@@ -113,28 +113,30 @@ a count of its own.
 
 ## The names
 
-The name is decided. The owner, 2026-12-22: "\"ltr8-http-structured-fields\" agree.. any length
-restrictions on library names like maven central/pypi/etc?" No registry's length rule is reached by
-the names below.
+The name is decided. The project was created on 2026-12-22 as ltr8-http-structured-fields, on the
+owner's words: "\"ltr8-http-structured-fields\" agree.. any length restrictions on library names
+like maven central/pypi/etc?" Of the Java's package, the owner then: "structuredfields is probably
+a good idea.. what would it look like across languages? ltr8-structuredfields?" The Java's writer
+built its module and package as `io.ltr8.http.structuredfields` on those words.
 
-Of the Java's package, the owner: "structuredfields is probably a good idea.. what would it look
-like across languages? ltr8-structuredfields?" The Java's writer built its module and package as
-`io.ltr8.http.structuredfields` on those words. Whether the project's name changes, and with it
-every name below, is open: the owner has not chosen, and nothing here decides it.
+The project was renamed on 2026-12-23, on the owner's word: "close ltr8-http-java#28 and rename to
+ltr8-http-structuredfields". GitHub redirects the old names of the hub and of the Java port's
+repository. Every name below follows the new name, and the Java's module and package are
+unchanged. No registry's length rule is reached by the names below.
 
 | What | Name | State |
 | ---- | ---- | ----- |
-| The hub | `ltr8-io/ltr8-http-structured-fields` | made |
-| A port's repository | `ltr8-io/ltr8-http-structured-fields-<language>` | the family's pattern; each made on the owner's word |
-| The Java port's repository | `ltr8-io/ltr8-http-structured-fields-java` | made, on the owner's word; its first implementation on its `main`, not released |
-| Maven Central | `io.ltr8:ltr8-http-structured-fields` | the family's pattern |
-| npm | `@ltr8/http-structured-fields` | the family's pattern |
-| PyPI and crates.io | `ltr8-http-structured-fields` | the family's pattern |
-| The Go module | `ltr8.io/http-structured-fields` | the family's pattern |
-| The website | `https://ltr8.io/http-structured-fields` | the family's pattern; the website's agent makes it |
-| The Java module and package | proposed `io.ltr8.http.structured.fields`; the Java built `io.ltr8.http.structuredfields` | the hub proposed the name with each hyphen a dot; the Java's writer chose one word on the owner's words above; the owner is deciding |
-| The Python import | `ltr8.http_structured_fields` | proposed: the name after `ltr8-` with its hyphens as underscores, as `ltr8.unicode_units` |
-| The Go package | `structured` | proposed: one word, as `units` and `identifier` are of their modules |
+| The hub | `ltr8-io/ltr8-http-structuredfields` | made |
+| A port's repository | `ltr8-io/ltr8-http-structuredfields-<language>` | the family's pattern; each made on the owner's word |
+| The Java port's repository | `ltr8-io/ltr8-http-structuredfields-java` | made, on the owner's word; its first implementation on its `main`, not released |
+| Maven Central | `io.ltr8:ltr8-http-structuredfields` | the family's pattern |
+| npm | `@ltr8/http-structuredfields` | the family's pattern |
+| PyPI and crates.io | `ltr8-http-structuredfields` | the family's pattern |
+| The Go module | `ltr8.io/http-structuredfields` | the family's pattern |
+| The website | `https://ltr8.io/http-structuredfields` | the family's pattern; the website's agent makes it |
+| The Java module and package | `io.ltr8.http.structuredfields` | the Java's writer chose one word on the owner's words above, before the rename; it is now the name with each hyphen a dot, the hub's proposal; the owner has not ruled on the package itself |
+| The Python import | `ltr8.http_structuredfields` | proposed: the name after `ltr8-` with its hyphens as underscores, as `ltr8.unicode_units` |
+| The Go package | `structuredfields` | proposed: the module's last word, as `units` and `identifier` are of theirs |
 
 ## What the first corpus proposes
 

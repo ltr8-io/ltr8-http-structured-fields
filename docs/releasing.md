@@ -61,7 +61,7 @@ row joins this table when its repository is made.
 
 | Port | Registry | Its steps |
 | ---- | -------- | --------- |
-| Java | Maven Central | `ltr8-http-structured-fields-java/CLAUDE.md`, Releasing |
+| Java | Maven Central | `ltr8-http-structuredfields-java/CLAUDE.md`, Releasing |
 
 ## After
 

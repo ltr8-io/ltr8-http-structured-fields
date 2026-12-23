@@ -1,7 +1,7 @@
 ---
 name: conformance
 description:
-  Hold the ports of ltr8-http-structured-fields to each other and to RFC 9651, and deal with what
+  Hold the ports of ltr8-http-structuredfields to each other and to RFC 9651, and deal with what
   the suite finds - run it, read it, reduce a difference, settle it by the RFC, and get it fixed in
   the port that is wrong or listed as deliberate. Use when asked whether the ports agree or are
   aligned, before a merge that touches an answer the ports share, before a port's release, when a
