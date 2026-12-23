@@ -1,9 +1,9 @@
-# Contributing to ltr8-http-structured-fields
+# Contributing to ltr8-http-structuredfields
 
-Thank you for wanting to help. ltr8-http-structured-fields is to be one library in several
+Thank you for wanting to help. ltr8-http-structuredfields is to be one library in several
 languages, and its value is that every port answers alike. The way to contribute is to file an
 issue here, at
-[ltr8-io/ltr8-http-structured-fields/issues](https://github.com/ltr8-io/ltr8-http-structured-fields/issues).
+[ltr8-io/ltr8-http-structuredfields/issues](https://github.com/ltr8-io/ltr8-http-structuredfields/issues).
 This page says what to file, what a report should hold, and what happens to it.
 
 ## What to file
@@ -56,4 +56,4 @@ rule.
 
 ## Licence
 
-ltr8-http-structured-fields is under the Apache License 2.0; see [LICENSE](LICENSE).
+ltr8-http-structuredfields is under the Apache License 2.0; see [LICENSE](LICENSE).

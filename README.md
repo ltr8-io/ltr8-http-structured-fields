@@ -1,6 +1,6 @@
-# ltr8-http-structured-fields
+# ltr8-http-structuredfields
 
-ltr8-http-structured-fields is to read and write the Structured Field Values of
+ltr8-http-structuredfields is to read and write the Structured Field Values of
 [RFC 9651](https://www.rfc-editor.org/rfc/rfc9651): the Lists, Dictionaries and Items in which new
 HTTP fields are defined. The grammar of a field itself, RFC 9110's `token`, `quoted-string` and
 list rule, is not this library's: it is [ltr8-http](https://github.com/ltr8-io/ltr8-http)'s.
@@ -11,7 +11,7 @@ parameters, and a bare item is an Integer, a Decimal, a String, a Token, a Byte 
 a Date or a Display String. `u=3, i` is a Dictionary of two members, as the `Priority` field
 carries one.
 
-ltr8-http-structured-fields is to be one library in several languages, every port answering alike.
+ltr8-http-structuredfields is to be one library in several languages, every port answering alike.
 This repository is the project's hub, and holds what the ports share and none of them owns: the
 issues, the conformance suite and the versions, for every language. The documentation of the ltr8
 libraries is published at https://ltr8.io.
@@ -37,7 +37,7 @@ no release holds yet, so it cannot be released before they are.
 
 | Port | Repository | Package | Released | Minimum runtime |
 | ---- | ---------- | ------- | -------- | --------------- |
-| Java | [ltr8-http-structured-fields-java](https://github.com/ltr8-io/ltr8-http-structured-fields-java) | `io.ltr8:ltr8-http-structured-fields`, to be on Maven Central; module `io.ltr8.http.structuredfields` | nothing | Java 21 |
+| Java | [ltr8-http-structuredfields-java](https://github.com/ltr8-io/ltr8-http-structuredfields-java) | `io.ltr8:ltr8-http-structuredfields`, to be on Maven Central; module `io.ltr8.http.structuredfields` | nothing | Java 21 |
 
 ## Versions
 
@@ -68,7 +68,7 @@ finds the disagreement; it does not say who is wrong.
 ## Reporting a problem
 
 A report about the project is filed at
-[ltr8-io/ltr8-http-structured-fields/issues](https://github.com/ltr8-io/ltr8-http-structured-fields/issues).
+[ltr8-io/ltr8-http-structuredfields/issues](https://github.com/ltr8-io/ltr8-http-structuredfields/issues).
 A port's own repository, once there is one, takes no issues.
 
 A useful report of a wrong answer holds the field's value, the question asked of it, what RFC 9651

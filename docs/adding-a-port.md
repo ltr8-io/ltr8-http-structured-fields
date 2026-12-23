@@ -41,7 +41,7 @@ them.
 
 ## The repository
 
-`ltr8-io/ltr8-http-structured-fields-<language>`, with:
+`ltr8-io/ltr8-http-structuredfields-<language>`, with:
 
 - a `CLAUDE.md` of its own: its build, the checks before a pull request, its conventions, its
   invariants each with the test that holds it, and its release steps. It says the port is managed

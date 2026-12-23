@@ -1,7 +1,7 @@
 ---
 name: port-work
 description:
-  Give work on one port of ltr8-http-structured-fields to a worker agent, have it assessed, and
+  Give work on one port of ltr8-http-structuredfields to a worker agent, have it assessed, and
   merge it - the brief that makes the worker read the port's own CLAUDE.md, the scope, what it
   reports, the assessor who did not write the code and sees the project and the pull request
   alone, and what the manager checks before merging. Use whenever a change is needed in a port's
@@ -34,7 +34,7 @@ Write it for a capable engineer who has never seen this project. In this order:
 2. **Read first.** "Before anything else, read `CLAUDE.md` in this directory, in full. It is the
    rules for this repository and it overrides your defaults." For a design question, the README
    too.
-3. **The goal and why.** The issue, as `ltr8-io/ltr8-http-structured-fields#N`, the reduction,
+3. **The goal and why.** The issue, as `ltr8-io/ltr8-http-structuredfields#N`, the reduction,
    each port's answer, and RFC 9651's words that settle it. What done looks like, as a behaviour
    and a test.
 4. **What is known and ruled out.** What was tried, what another port does and where, what must
@@ -44,7 +44,7 @@ Write it for a capable engineer who has never seen this project. In this order:
    the fix's test shown to fail without the fix.
 7. **The end.** "Work on a branch off `main`. Commit, push, and open a pull request against
    `main`. The commit and the pull request name the issue as
-   `Refs ltr8-io/ltr8-http-structured-fields#N`, never with a closing keyword. Open no issue in the
+   `Refs ltr8-io/ltr8-http-structuredfields#N`, never with a closing keyword. Open no issue in the
    port. Stop at the open pull request with CI green for its head commit, matched by SHA."
 
    And always: "Never merge, tag, publish or release, and never change another repository or a
@@ -71,7 +71,7 @@ to do, and that it does it, returns that confirmed.
 
   > Assess pull request #N of the repository in `<the port's directory>`. Read `CLAUDE.md` there
   > in full first. The project's hub is in `<the hub's directory>`; the pull request names the
-  > issue it answers, which is there (`gh issue view <n> -R ltr8-io/ltr8-http-structured-fields`).
+  > issue it answers, which is there (`gh issue view <n> -R ltr8-io/ltr8-http-structuredfields`).
   > Read the issue, the diff (`gh pr diff N`) and the code around it. Check the change out and run
   > the checks `CLAUDE.md` lists under Before a pull request. Judge whether the change does what
   > the issue asks, as RFC 9651 says it should, and whether it keeps the invariants `CLAUDE.md`
